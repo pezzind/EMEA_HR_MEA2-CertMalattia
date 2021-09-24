@@ -12,7 +12,7 @@
   <mva:VisualBasic.Settings>
     <x:Null />
   </mva:VisualBasic.Settings>
-  <sap:VirtualizedContainerService.HintSize>1065,9940</sap:VirtualizedContainerService.HintSize>
+  <sap:VirtualizedContainerService.HintSize>1021,3628</sap:VirtualizedContainerService.HintSize>
   <sap2010:WorkflowViewState.IdRef>SAP_1</sap2010:WorkflowViewState.IdRef>
   <TextExpression.NamespacesForImplementation>
     <sco:Collection x:TypeArguments="x:String">
@@ -103,7 +103,7 @@
       <AssemblyReference>Microsoft.VisualStudio.Services.Common</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="Main" sap:VirtualizedContainerService.HintSize="1025,9860" sap2010:WorkflowViewState.IdRef="Sequence_11">
+  <Sequence DisplayName="Main" sap:VirtualizedContainerService.HintSize="981,3548" sap2010:WorkflowViewState.IdRef="Sequence_11">
     <Sequence.Variables>
       <Variable x:TypeArguments="scg:List(snm:MailMessage)" Name="mailMessages" />
       <Variable x:TypeArguments="x:Int32" Name="mailCounter" />
@@ -125,19 +125,19 @@
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
-    <ui:ForEach x:TypeArguments="x:Object" CurrentIndex="{x:Null}" DisplayName="For Each" sap:VirtualizedContainerService.HintSize="1003,9488" sap2010:WorkflowViewState.IdRef="ForEach`1_7" Values="[in_CompanyName.Split({&quot;,&quot;}, Stringsplitoptions.None)]">
+    <ui:ForEach x:TypeArguments="x:Object" CurrentIndex="{x:Null}" DisplayName="For Each" sap:VirtualizedContainerService.HintSize="959,3176" sap2010:WorkflowViewState.IdRef="ForEach`1_7" Values="[in_CompanyName.Split({&quot;,&quot;}, Stringsplitoptions.None)]">
       <ui:ForEach.Body>
         <ActivityAction x:TypeArguments="x:Object">
           <ActivityAction.Argument>
             <DelegateInArgument x:TypeArguments="x:Object" Name="item" />
           </ActivityAction.Argument>
-          <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="987,9354" sap2010:WorkflowViewState.IdRef="Sequence_76">
+          <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="943,3042" sap2010:WorkflowViewState.IdRef="Sequence_76">
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
-            <Assign sap:VirtualizedContainerService.HintSize="965,60" sap2010:WorkflowViewState.IdRef="Assign_89">
+            <Assign sap:VirtualizedContainerService.HintSize="921,60" sap2010:WorkflowViewState.IdRef="Assign_89">
               <Assign.To>
                 <OutArgument x:TypeArguments="x:String">[CompanyName]</OutArgument>
               </Assign.To>
@@ -145,23 +145,23 @@
                 <InArgument x:TypeArguments="x:String">[item.ToString]</InArgument>
               </Assign.Value>
             </Assign>
-            <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="965,91" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Info" Message="[&quot;Accedo alla cartella: &quot; + CompanyName.ToString]" />
-            <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="965,91" sap2010:WorkflowViewState.IdRef="LogMessage_3" Level="Info" Message="[&quot;Posta in arrivo\&quot;+item.ToString]" />
-            <ui:GetOutlookMailMessages Account="[in_OutlookAccount]" DisplayName="Get Outlook Mail Messages" Filter="[“[ReceivedTime] &gt;= ‘”+ datetime.Now.AddDays(-60).ToString(&quot;MM/dd/yyyy&quot;)+&quot;'&quot;]" GetAttachements="False" sap:VirtualizedContainerService.HintSize="965,22" sap2010:WorkflowViewState.IdRef="GetOutlookMailMessages_6" MailFolder="[&quot;Posta in arrivo\&quot;+item.ToString]" MarkAsRead="False" Messages="[mailMessages]" OnlyUnreadMessages="False" TimeoutMS="100000" Top="[int32.MaxValue]" />
-            <ui:ForEach x:TypeArguments="snm:MailMessage" CurrentIndex="{x:Null}" DisplayName="For Each" sap:VirtualizedContainerService.HintSize="965,8744" sap2010:WorkflowViewState.IdRef="ForEach`1_6" Values="[mailMessages]">
+            <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="921,91" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Info" Message="[&quot;Accedo alla cartella: &quot; + CompanyName.ToString]" />
+            <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="921,91" sap2010:WorkflowViewState.IdRef="LogMessage_3" Level="Info" Message="[&quot;Posta in arrivo\&quot;+item.ToString]" />
+            <ui:GetOutlookMailMessages Account="[in_OutlookAccount]" DisplayName="Get Outlook Mail Messages" Filter="[“[ReceivedTime] &gt;= ‘”+ datetime.Now.AddDays(-60).ToString(&quot;MM/dd/yyyy&quot;)+&quot;'&quot;]" GetAttachements="False" sap:VirtualizedContainerService.HintSize="921,22" sap2010:WorkflowViewState.IdRef="GetOutlookMailMessages_6" MailFolder="[&quot;Posta in arrivo\&quot;+item.ToString]" MarkAsRead="False" Messages="[mailMessages]" OnlyUnreadMessages="False" TimeoutMS="100000" Top="[int32.MaxValue]" />
+            <ui:ForEach x:TypeArguments="snm:MailMessage" CurrentIndex="{x:Null}" DisplayName="For Each" sap:VirtualizedContainerService.HintSize="921,2432" sap2010:WorkflowViewState.IdRef="ForEach`1_6" Values="[mailMessages]">
               <ui:ForEach.Body>
                 <ActivityAction x:TypeArguments="snm:MailMessage">
                   <ActivityAction.Argument>
                     <DelegateInArgument x:TypeArguments="snm:MailMessage" Name="mail" />
                   </ActivityAction.Argument>
-                  <Sequence sap:VirtualizedContainerService.HintSize="949,8610" sap2010:WorkflowViewState.IdRef="Sequence_68">
+                  <Sequence sap:VirtualizedContainerService.HintSize="905,2298" sap2010:WorkflowViewState.IdRef="Sequence_68">
                     <sap:WorkflowViewStateService.ViewState>
                       <scg:Dictionary x:TypeArguments="x:String, x:Object">
                         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                         <x:Boolean x:Key="IsPinned">False</x:Boolean>
                       </scg:Dictionary>
                     </sap:WorkflowViewStateService.ViewState>
-                    <Assign sap:VirtualizedContainerService.HintSize="927,60" sap2010:WorkflowViewState.IdRef="Assign_69">
+                    <Assign sap:VirtualizedContainerService.HintSize="883,60" sap2010:WorkflowViewState.IdRef="Assign_69">
                       <Assign.To>
                         <OutArgument x:TypeArguments="x:String">[mailSenderName]</OutArgument>
                       </Assign.To>
@@ -169,7 +169,7 @@
                         <InArgument x:TypeArguments="x:String">[mailMessages(mailMessages.IndexOf(mail)).From.Address.ToString]</InArgument>
                       </Assign.Value>
                     </Assign>
-                    <Assign sap:VirtualizedContainerService.HintSize="927,60" sap2010:WorkflowViewState.IdRef="Assign_70">
+                    <Assign sap:VirtualizedContainerService.HintSize="883,60" sap2010:WorkflowViewState.IdRef="Assign_70">
                       <Assign.To>
                         <OutArgument x:TypeArguments="x:String">[mailSubject]</OutArgument>
                       </Assign.To>
@@ -177,7 +177,7 @@
                         <InArgument x:TypeArguments="x:String">[mailMessages(mailMessages.IndexOf(mail)).subject]</InArgument>
                       </Assign.Value>
                     </Assign>
-                    <If Condition="[mailSenderName Is Nothing]" sap:VirtualizedContainerService.HintSize="927,8286" sap2010:WorkflowViewState.IdRef="If_33">
+                    <If Condition="[mailSenderName Is Nothing]" sap:VirtualizedContainerService.HintSize="883,1974" sap2010:WorkflowViewState.IdRef="If_33">
                       <sap:WorkflowViewStateService.ViewState>
                         <scg:Dictionary x:TypeArguments="x:String, x:Object">
                           <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -185,14 +185,14 @@
                         </scg:Dictionary>
                       </sap:WorkflowViewStateService.ViewState>
                       <If.Else>
-                        <Sequence DisplayName="Download Attachments" sap:VirtualizedContainerService.HintSize="802,8138" sap2010:WorkflowViewState.IdRef="Sequence_67">
+                        <Sequence DisplayName="Download Attachments" sap:VirtualizedContainerService.HintSize="758,1826" sap2010:WorkflowViewState.IdRef="Sequence_67">
                           <sap:WorkflowViewStateService.ViewState>
                             <scg:Dictionary x:TypeArguments="x:String, x:Object">
                               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                               <x:Boolean x:Key="IsPinned">False</x:Boolean>
                             </scg:Dictionary>
                           </sap:WorkflowViewStateService.ViewState>
-                          <If Condition="[mailSenderName.ToString.contains( in_SenderMail)]" sap:VirtualizedContainerService.HintSize="780,8014" sap2010:WorkflowViewState.IdRef="If_32">
+                          <If Condition="[mailSenderName.ToString.contains( in_SenderMail)]" sap:VirtualizedContainerService.HintSize="736,1702" sap2010:WorkflowViewState.IdRef="If_32">
                             <sap:WorkflowViewStateService.ViewState>
                               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -200,7 +200,7 @@
                               </scg:Dictionary>
                             </sap:WorkflowViewStateService.ViewState>
                             <If.Then>
-                              <If Condition="[mailMessages( mailMessages.IndexOf(mail)).subject.Contains( in_OutlookMailRecivedSubject)]" sap:VirtualizedContainerService.HintSize="655,7866" sap2010:WorkflowViewState.IdRef="If_31">
+                              <If Condition="[mailMessages( mailMessages.IndexOf(mail)).subject.Contains( in_OutlookMailRecivedSubject)]" sap:VirtualizedContainerService.HintSize="611,1554" sap2010:WorkflowViewState.IdRef="If_31">
                                 <sap:WorkflowViewStateService.ViewState>
                                   <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                     <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -208,7 +208,7 @@
                                   </scg:Dictionary>
                                 </sap:WorkflowViewStateService.ViewState>
                                 <If.Then>
-                                  <Sequence sap:VirtualizedContainerService.HintSize="530,7718" sap2010:WorkflowViewState.IdRef="Sequence_73">
+                                  <Sequence sap:VirtualizedContainerService.HintSize="486,1406" sap2010:WorkflowViewState.IdRef="Sequence_73">
                                     <Sequence.Variables>
                                       <Variable x:TypeArguments="x:String" Name="attachmentName" />
                                     </Sequence.Variables>
@@ -217,7 +217,7 @@
                                         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                                       </scg:Dictionary>
                                     </sap:WorkflowViewStateService.ViewState>
-                                    <ui:SaveMailAttachments Attachments="{x:Null}" DisplayName="Save Attachments" Filter=".msg" FolderPath="[in_FolderPath]" sap:VirtualizedContainerService.HintSize="508,87" sap2010:WorkflowViewState.IdRef="SaveMailAttachments_3" Message="[Mail]">
+                                    <ui:SaveMailAttachments Attachments="{x:Null}" DisplayName="Save Attachments" Filter=".msg" FolderPath="[in_FolderPath]" sap:VirtualizedContainerService.HintSize="464,87" sap2010:WorkflowViewState.IdRef="SaveMailAttachments_3" Message="[Mail]">
                                       <sap:WorkflowViewStateService.ViewState>
                                         <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                           <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -225,7 +225,7 @@
                                         </scg:Dictionary>
                                       </sap:WorkflowViewStateService.ViewState>
                                     </ui:SaveMailAttachments>
-                                    <ui:StartProcess Arguments="{x:Null}" WorkingDirectory="{x:Null}" DisplayName="Start Process" FileName="[in_FolderPath+CType(Mail.Attachments(0), Attachment).Name]" sap:VirtualizedContainerService.HintSize="508,87" sap2010:WorkflowViewState.IdRef="StartProcess_1">
+                                    <ui:StartProcess Arguments="{x:Null}" WorkingDirectory="{x:Null}" DisplayName="Start Process" FileName="[in_FolderPath+CType(Mail.Attachments(0), Attachment).Name]" sap:VirtualizedContainerService.HintSize="464,87" sap2010:WorkflowViewState.IdRef="StartProcess_1">
                                       <sap:WorkflowViewStateService.ViewState>
                                         <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                           <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -233,7 +233,7 @@
                                         </scg:Dictionary>
                                       </sap:WorkflowViewStateService.ViewState>
                                     </ui:StartProcess>
-                                    <Assign sap:VirtualizedContainerService.HintSize="508,60" sap2010:WorkflowViewState.IdRef="Assign_131">
+                                    <Assign sap:VirtualizedContainerService.HintSize="464,60" sap2010:WorkflowViewState.IdRef="Assign_131">
                                       <Assign.To>
                                         <OutArgument x:TypeArguments="s:DateTime">[datetime1]</OutArgument>
                                       </Assign.To>
@@ -241,7 +241,7 @@
                                         <InArgument x:TypeArguments="s:DateTime">[datetime.Now]</InArgument>
                                       </Assign.Value>
                                     </Assign>
-                                    <DoWhile DisplayName="Do While" sap:VirtualizedContainerService.HintSize="508,746" sap2010:WorkflowViewState.IdRef="DoWhile_1">
+                                    <DoWhile DisplayName="Do While" sap:VirtualizedContainerService.HintSize="464,746" sap2010:WorkflowViewState.IdRef="DoWhile_1">
                                       <sap:WorkflowViewStateService.ViewState>
                                         <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                           <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -293,24 +293,21 @@
                                         </ui:OnUiElementAppear>
                                       </Sequence>
                                     </DoWhile>
-                                    <Sequence sap:VirtualizedContainerService.HintSize="508,6363" sap2010:WorkflowViewState.IdRef="Sequence_125">
+                                    <Sequence sap:VirtualizedContainerService.HintSize="464,51" sap2010:WorkflowViewState.IdRef="Sequence_125">
                                       <sap:WorkflowViewStateService.ViewState>
                                         <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
                                           <x:Boolean x:Key="IsPinned">False</x:Boolean>
                                         </scg:Dictionary>
                                       </sap:WorkflowViewStateService.ViewState>
-                                      <Sequence DisplayName="Download 2° .msg file" sap:VirtualizedContainerService.HintSize="486,3291" sap2010:WorkflowViewState.IdRef="Sequence_108">
-                                        <Sequence.Variables>
-                                          <Variable x:TypeArguments="x:Boolean" Name="confirmSavAsExists" />
-                                        </Sequence.Variables>
+                                      <Sequence DisplayName="Download 2° .msg file" sap:VirtualizedContainerService.HintSize="336,1461" sap2010:WorkflowViewState.IdRef="Sequence_108">
                                         <sap:WorkflowViewStateService.ViewState>
                                           <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                             <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                                             <x:Boolean x:Key="IsPinned">False</x:Boolean>
                                           </scg:Dictionary>
                                         </sap:WorkflowViewStateService.ViewState>
-                                        <ui:Click DelayBefore="{x:Null}" DelayMS="{x:Null}" ClickType="CLICK_SINGLE" DisplayName="Click 'Button Attachment'" sap:VirtualizedContainerService.HintSize="464,106" sap2010:WorkflowViewState.IdRef="Click_29" KeyModifiers="None" MouseButton="BTN_LEFT" SendWindowMessages="False" SimulateClick="False">
+                                        <ui:Click DelayBefore="{x:Null}" DelayMS="{x:Null}" ClickType="CLICK_SINGLE" DisplayName="Click 'Button Attachment'" sap:VirtualizedContainerService.HintSize="314,106" sap2010:WorkflowViewState.IdRef="Click_29" KeyModifiers="None" MouseButton="BTN_LEFT" SendWindowMessages="False" SimulateClick="False">
                                           <ui:Click.CursorPosition>
                                             <ui:CursorPosition Position="Center">
                                               <ui:CursorPosition.OffsetX>
@@ -331,7 +328,7 @@
                                             </scg:Dictionary>
                                           </sap:WorkflowViewStateService.ViewState>
                                         </ui:Click>
-                                        <ui:Click DelayBefore="{x:Null}" DelayMS="{x:Null}" ClickType="CLICK_SINGLE" DisplayName="Click 'Button Attachment'" sap:VirtualizedContainerService.HintSize="464,106" sap2010:WorkflowViewState.IdRef="Click_41" KeyModifiers="None" MouseButton="BTN_LEFT" SendWindowMessages="False" SimulateClick="False">
+                                        <ui:Click DelayBefore="{x:Null}" DelayMS="{x:Null}" ClickType="CLICK_SINGLE" DisplayName="Click 'Button Attachment'" sap:VirtualizedContainerService.HintSize="314,106" sap2010:WorkflowViewState.IdRef="Click_41" KeyModifiers="None" MouseButton="BTN_LEFT" SendWindowMessages="False" SimulateClick="False">
                                           <ui:Click.CursorPosition>
                                             <ui:CursorPosition Position="Center">
                                               <ui:CursorPosition.OffsetX>
@@ -352,7 +349,7 @@
                                             </scg:Dictionary>
                                           </sap:WorkflowViewStateService.ViewState>
                                         </ui:Click>
-                                        <Assign sap:VirtualizedContainerService.HintSize="464,60" sap2010:WorkflowViewState.IdRef="Assign_129">
+                                        <Assign sap:VirtualizedContainerService.HintSize="314,60" sap2010:WorkflowViewState.IdRef="Assign_129">
                                           <Assign.To>
                                             <OutArgument x:TypeArguments="s:DateTime">[datetime1]</OutArgument>
                                           </Assign.To>
@@ -360,10 +357,10 @@
                                             <InArgument x:TypeArguments="s:DateTime">[datetime.Now]</InArgument>
                                           </Assign.Value>
                                         </Assign>
-                                        <DoWhile DisplayName="Do While" sap:VirtualizedContainerService.HintSize="464,746" sap2010:WorkflowViewState.IdRef="DoWhile_21">
+                                        <DoWhile DisplayName="Do While" sap:VirtualizedContainerService.HintSize="314,51" sap2010:WorkflowViewState.IdRef="DoWhile_21">
                                           <sap:WorkflowViewStateService.ViewState>
                                             <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                              <x:Boolean x:Key="IsExpanded">False</x:Boolean>
                                               <x:Boolean x:Key="IsPinned">False</x:Boolean>
                                             </scg:Dictionary>
                                           </sap:WorkflowViewStateService.ViewState>
@@ -412,7 +409,7 @@
                                             </ui:OnUiElementAppear>
                                           </Sequence>
                                         </DoWhile>
-                                        <ui:Click DelayBefore="{x:Null}" DelayMS="{x:Null}" ClickType="CLICK_SINGLE" DisplayName="Click 'Button'" sap:VirtualizedContainerService.HintSize="464,106" sap2010:WorkflowViewState.IdRef="Click_31" KeyModifiers="None" MouseButton="BTN_LEFT" SendWindowMessages="False" SimulateClick="False">
+                                        <ui:Click DelayBefore="{x:Null}" DelayMS="{x:Null}" ClickType="CLICK_SINGLE" DisplayName="Click 'Button'" sap:VirtualizedContainerService.HintSize="314,106" sap2010:WorkflowViewState.IdRef="Click_31" KeyModifiers="None" MouseButton="BTN_LEFT" SendWindowMessages="False" SimulateClick="False">
                                           <ui:Click.CursorPosition>
                                             <ui:CursorPosition Position="Center">
                                               <ui:CursorPosition.OffsetX>
@@ -427,7 +424,7 @@
                                             <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" TimeoutMS="{x:Null}" InformativeScreenshot="e000a542ddc5f7547b98a5ef1d7ce861" Selector="&lt;wnd app='outlook.exe' cls='#32770' title='Save All Attachments' /&gt;&lt;wnd title='OK' aaname='OK' cls='Button' /&gt;" WaitForReady="INTERACTIVE" />
                                           </ui:Click.Target>
                                         </ui:Click>
-                                        <Assign sap:VirtualizedContainerService.HintSize="464,60" sap2010:WorkflowViewState.IdRef="Assign_133">
+                                        <Assign sap:VirtualizedContainerService.HintSize="314,60" sap2010:WorkflowViewState.IdRef="Assign_133">
                                           <Assign.To>
                                             <OutArgument x:TypeArguments="s:DateTime">[datetime1]</OutArgument>
                                           </Assign.To>
@@ -435,10 +432,10 @@
                                             <InArgument x:TypeArguments="s:DateTime">[datetime.Now]</InArgument>
                                           </Assign.Value>
                                         </Assign>
-                                        <DoWhile DisplayName="Do While" sap:VirtualizedContainerService.HintSize="464,746" sap2010:WorkflowViewState.IdRef="DoWhile_22">
+                                        <DoWhile DisplayName="Do While" sap:VirtualizedContainerService.HintSize="314,51" sap2010:WorkflowViewState.IdRef="DoWhile_22">
                                           <sap:WorkflowViewStateService.ViewState>
                                             <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                              <x:Boolean x:Key="IsExpanded">False</x:Boolean>
                                               <x:Boolean x:Key="IsPinned">False</x:Boolean>
                                             </scg:Dictionary>
                                           </sap:WorkflowViewStateService.ViewState>
@@ -487,12 +484,12 @@
                                             </ui:OnUiElementAppear>
                                           </Sequence>
                                         </DoWhile>
-                                        <ui:TypeInto DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" Activate="True" ClickBeforeTyping="True" DisplayName="Type Into 'Edit'" EmptyField="True" sap:VirtualizedContainerService.HintSize="464,134" sap2010:WorkflowViewState.IdRef="TypeInto_12" SendWindowMessages="False" SimulateType="False" Text="[in_FolderPath+&quot;copia mail&quot;]">
+                                        <ui:TypeInto DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" Activate="True" ClickBeforeTyping="True" DisplayName="Type Into 'Edit'" EmptyField="True" sap:VirtualizedContainerService.HintSize="314,134" sap2010:WorkflowViewState.IdRef="TypeInto_12" SendWindowMessages="False" SimulateType="False" Text="[in_FolderPath+&quot;copia mail&quot;]">
                                           <ui:TypeInto.Target>
                                             <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" TimeoutMS="{x:Null}" InformativeScreenshot="f28d793861f0fa3fe00c1ec47f32d09f" Selector="&lt;wnd app='outlook.exe' cls='#32770' title='Save Attachment' /&gt;&lt;wnd aaname='Explorer Pane' cls='DirectUIHWND' /&gt;&lt;wnd aaname='File name:' cls='ComboBox' /&gt;&lt;wnd aaname='File name:' /&gt;" WaitForReady="INTERACTIVE" />
                                           </ui:TypeInto.Target>
                                         </ui:TypeInto>
-                                        <ui:Click DelayBefore="{x:Null}" DelayMS="{x:Null}" ClickType="CLICK_SINGLE" DisplayName="Click 'Save'" sap:VirtualizedContainerService.HintSize="464,106" sap2010:WorkflowViewState.IdRef="Click_32" KeyModifiers="None" MouseButton="BTN_LEFT" SendWindowMessages="False" SimulateClick="False">
+                                        <ui:Click DelayBefore="{x:Null}" DelayMS="{x:Null}" ClickType="CLICK_SINGLE" DisplayName="Click 'Button'" sap:VirtualizedContainerService.HintSize="314,106" sap2010:WorkflowViewState.IdRef="Click_32" KeyModifiers="None" MouseButton="BTN_LEFT" SendWindowMessages="False" SimulateClick="False">
                                           <ui:Click.CursorPosition>
                                             <ui:CursorPosition Position="Center">
                                               <ui:CursorPosition.OffsetX>
@@ -507,36 +504,12 @@
                                             <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" TimeoutMS="{x:Null}" InformativeScreenshot="31e51134313aadd6760943c7d59962f9" Selector="&lt;wnd app='outlook.exe' cls='#32770' title='Save Attachment' /&gt;&lt;wnd title='&amp;amp;Save' aaname='Save' /&gt;" WaitForReady="INTERACTIVE" />
                                           </ui:Click.Target>
                                         </ui:Click>
-                                        <ui:UiElementExists DisplayName="Element Exists 'Confirm Save As'" Exists="[confirmSavAsExists]" sap:VirtualizedContainerService.HintSize="464,106" sap2010:WorkflowViewState.IdRef="UiElementExists_2">
-                                          <ui:UiElementExists.Target>
-                                            <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" InformativeScreenshot="4a5bfa4b67e34b2e814de9892f4e1c0b" Selector="&lt;wnd app='outlook.exe' cls='#32770' title='Confirm Save As' /&gt;" TimeoutMS="3000" WaitForReady="INTERACTIVE" />
-                                          </ui:UiElementExists.Target>
-                                        </ui:UiElementExists>
-                                        <If Condition="[confirmSavAsExists]" sap:VirtualizedContainerService.HintSize="464,254" sap2010:WorkflowViewState.IdRef="If_50">
-                                          <If.Then>
-                                            <ui:Click DelayBefore="{x:Null}" DelayMS="{x:Null}" ClickType="CLICK_SINGLE" DisplayName="Click 'Yes'" sap:VirtualizedContainerService.HintSize="314,106" sap2010:WorkflowViewState.IdRef="Click_42" KeyModifiers="None" MouseButton="BTN_LEFT" SendWindowMessages="False" SimulateClick="False">
-                                              <ui:Click.CursorPosition>
-                                                <ui:CursorPosition Position="Center">
-                                                  <ui:CursorPosition.OffsetX>
-                                                    <InArgument x:TypeArguments="x:Int32" />
-                                                  </ui:CursorPosition.OffsetX>
-                                                  <ui:CursorPosition.OffsetY>
-                                                    <InArgument x:TypeArguments="x:Int32" />
-                                                  </ui:CursorPosition.OffsetY>
-                                                </ui:CursorPosition>
-                                              </ui:Click.CursorPosition>
-                                              <ui:Click.Target>
-                                                <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" TimeoutMS="{x:Null}" InformativeScreenshot="56ee57b981868e37805ce93c1219c0f2" Selector="&lt;wnd app='outlook.exe' cls='#32770' title='Confirm Save As' /&gt;&lt;wnd aaname='Confirm Save As' cls='DirectUIHWND' /&gt;&lt;wnd aaname='Yes' cls='Button' title='&amp;amp;Yes' /&gt;" WaitForReady="INTERACTIVE" />
-                                              </ui:Click.Target>
-                                            </ui:Click>
-                                          </If.Then>
-                                        </If>
-                                        <ui:CloseApplication DisplayName="Close Application 'OUTLOOK.EXE Messaggio'" sap:VirtualizedContainerService.HintSize="464,106" sap2010:WorkflowViewState.IdRef="CloseApplication_8">
+                                        <ui:CloseApplication DisplayName="Close Application 'OUTLOOK.EXE Messaggio'" sap:VirtualizedContainerService.HintSize="314,106" sap2010:WorkflowViewState.IdRef="CloseApplication_8">
                                           <ui:CloseApplication.Target>
                                             <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" TimeoutMS="{x:Null}" InformativeScreenshot="9b130dd407ea37b3597eac8f5b87d52c" Selector="&lt;wnd app='outlook.exe' cls='rctrl_renwnd32' title='*' /&gt;" WaitForReady="INTERACTIVE" />
                                           </ui:CloseApplication.Target>
                                         </ui:CloseApplication>
-                                        <ui:OnUiElementVanish ContinueOnError="{x:Null}" DisplayName="On Element Vanish 'OUTLOOK.EXE POSTA'" sap:VirtualizedContainerService.HintSize="464,51" sap2010:WorkflowViewState.IdRef="OnUiElementVanish_6" RepeatForever="False" WaitNotActive="True" WaitNotVisible="True">
+                                        <ui:OnUiElementVanish ContinueOnError="{x:Null}" DisplayName="On Element Vanish 'OUTLOOK.EXE POSTA'" sap:VirtualizedContainerService.HintSize="314,51" sap2010:WorkflowViewState.IdRef="OnUiElementVanish_6" RepeatForever="False" WaitNotActive="True" WaitNotVisible="True">
                                           <ui:OnUiElementVanish.Body>
                                             <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="222,146" sap2010:WorkflowViewState.IdRef="Sequence_107">
                                               <sap:WorkflowViewStateService.ViewState>
@@ -1346,7 +1319,7 @@
                                         </Assign.Value>
                                       </Assign>
                                     </Sequence>
-                                    <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="508,51" sap2010:WorkflowViewState.IdRef="CommentOut_1">
+                                    <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="464,51" sap2010:WorkflowViewState.IdRef="CommentOut_1">
                                       <ui:CommentOut.Body>
                                         <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="486,477" sap2010:WorkflowViewState.IdRef="Sequence_126">
                                           <sap:WorkflowViewStateService.ViewState>

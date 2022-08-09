@@ -243,17 +243,17 @@
                       <x:Boolean x:Key="IsPinned">True</x:Boolean>
                     </scg:Dictionary>
                   </sap:WorkflowViewStateService.ViewState>
-                  <ui:GetRobotAsset TimeoutMS="{x:Null}" AssetName="mea2.emea.mail.server" DisplayName="Get mail server" sap:VirtualizedContainerService.HintSize="200,22" sap2010:WorkflowViewState.IdRef="GetRobotAsset_5">
+                  <ui:GetRobotAsset TimeoutMS="{x:Null}" AssetName="emea.mail.server" DisplayName="Get mail server" sap:VirtualizedContainerService.HintSize="200,22" sap2010:WorkflowViewState.IdRef="GetRobotAsset_5">
                     <ui:GetRobotAsset.Value>
                       <OutArgument x:TypeArguments="x:String">[SMTPServer]</OutArgument>
                     </ui:GetRobotAsset.Value>
                   </ui:GetRobotAsset>
-                  <ui:GetRobotAsset TimeoutMS="{x:Null}" AssetName="mea2.emea.mail.server.port" DisplayName="Get mail port" sap:VirtualizedContainerService.HintSize="200,22" sap2010:WorkflowViewState.IdRef="GetRobotAsset_6">
+                  <ui:GetRobotAsset TimeoutMS="{x:Null}" AssetName="emea.mail.server.port" DisplayName="Get mail port" sap:VirtualizedContainerService.HintSize="200,22" sap2010:WorkflowViewState.IdRef="GetRobotAsset_6">
                     <ui:GetRobotAsset.Value>
                       <OutArgument x:TypeArguments="x:Int32">[SMTPPort]</OutArgument>
                     </ui:GetRobotAsset.Value>
                   </ui:GetRobotAsset>
-                  <ui:GetRobotCredential TimeoutMS="{x:Null}" AssetName="mea2.emea.mail.server.credentials" DisplayName="Get SMTPcredentials" sap:VirtualizedContainerService.HintSize="200,22" sap2010:WorkflowViewState.IdRef="GetRobotCredential_7" Password="[SMTPACCOUNTPassword]" Username="[SMTPAccountUserName]" />
+                  <ui:GetRobotCredential TimeoutMS="{x:Null}" AssetName="emea.mail.server.credentials" DisplayName="Get SMTPcredentials" sap:VirtualizedContainerService.HintSize="200,22" sap2010:WorkflowViewState.IdRef="GetRobotCredential_7" Password="[SMTPACCOUNTPassword]" Username="[SMTPAccountUserName]" />
                   <ui:GetRobotCredential TimeoutMS="{x:Null}" AssetName="mea2.crml.sap.credentials" DisplayName="Get SAP credentials" sap:VirtualizedContainerService.HintSize="200,22" sap2010:WorkflowViewState.IdRef="GetRobotCredential_8" Password="[SAPPassword]" Username="[SAPUserName]" />
                   <ui:GetRobotCredential TimeoutMS="{x:Null}" AssetName="mea2.crml.mailbox.credentials" DisplayName="Get Outlook credentials" sap:VirtualizedContainerService.HintSize="200,22" sap2010:WorkflowViewState.IdRef="GetRobotCredential_9" Password="[OutlookPassword]" Username="[OutlookUsername]" />
                 </Sequence>

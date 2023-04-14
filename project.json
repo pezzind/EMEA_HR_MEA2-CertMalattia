@@ -1,16 +1,15 @@
 {
-  "name": "MEA2-CertMalattia",
+  "name": "ABS-CertMalattia",
   "description": "Blank Process",
   "main": "CertificatoMalattia_Main.xaml",
   "dependencies": {
     "Microsoft.Activities": "[1.0.1]",
     "Microsoft.Activities.Extensions": "[2.0.6.9]",
-    "UiPath.Excel.Activities": "[2.9.3]",
+    "UiPath.Excel.Activities": "[2.16.2]",
     "UiPath.Mail.Activities": "[1.9.3]",
     "UiPath.System.Activities": "[21.10.4]",
-    "UiPath.UIAutomation.Activities": "[19.7.0]",
-    "UiPath.WebAPI.Activities": "1.4.4",
-    "UiPathTeamActivitiesReadSavedEmailToObject": "[1.0.0]"
+    "UiPath.UIAutomation.Activities": "[23.1.0-preview]",
+    "UiPath.WebAPI.Activities": "1.4.4"
   },
   "webServices": [],
   "entitiesStores": [],
@@ -31,7 +30,8 @@
     "executionType": "Workflow",
     "readyForPiP": false,
     "startsInPiP": false,
-    "mustRestoreAllDependencies": false
+    "mustRestoreAllDependencies": false,
+    "pipType": "ChildSession"
   },
   "designOptions": {
     "projectProfile": "Developement",
@@ -44,7 +44,7 @@
       "ignoredFiles": []
     },
     "fileInfoCollection": [],
-    "modernBehavior": false
+    "modernBehavior": true
   },
   "arguments": {
     "input": [],

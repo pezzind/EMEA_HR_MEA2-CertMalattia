@@ -6,7 +6,7 @@
   <mva:VisualBasic.Settings>
     <x:Null />
   </mva:VisualBasic.Settings>
-  <sap:VirtualizedContainerService.HintSize>1357.6,3721.6</sap:VirtualizedContainerService.HintSize>
+  <sap:VirtualizedContainerService.HintSize>2015,3687</sap:VirtualizedContainerService.HintSize>
   <sap2010:WorkflowViewState.IdRef>prova_1</sap2010:WorkflowViewState.IdRef>
   <TextExpression.NamespacesForImplementation>
     <sco:Collection x:TypeArguments="x:String">
@@ -64,7 +64,7 @@
       <AssemblyReference>Microsoft.VisualStudio.Services.Common</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence sap:VirtualizedContainerService.HintSize="1317.6,3641.6" sap2010:WorkflowViewState.IdRef="Sequence_30">
+  <Sequence sap:VirtualizedContainerService.HintSize="2025,3622" sap2010:WorkflowViewState.IdRef="Sequence_30">
     <Sequence.Variables>
       <Variable x:TypeArguments="sd:DataTable" Name="insertionExtractDataTable" />
       <Variable x:TypeArguments="s:String[]" Default="[{&quot;Cod.Fisc.&quot;,&quot;Cid&quot;,&quot;Nominativo&quot;,&quot;Sede&quot;,&quot;Cdc HR&quot;, &quot;Tp. A/P&quot;, &quot;Dt Iniz. Mal.&quot;,&quot;Dt Fine Mal.&quot;,&quot;TpCert&quot;,&quot;Dt iniz.ev.prec.&quot;,&quot;Dt fine ev.prec.&quot;,&quot;K1&quot;,&quot;K2&quot;,&quot;Messaggio&quot;,&quot;Err.&quot;,&quot;Dt Iniz. Cert.&quot;,&quot;Dt.Ril.Cert.&quot;,&quot;Nr.Cert.&quot;}]" Name="columnName" />
@@ -78,21 +78,21 @@
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
-    <Sequence DisplayName="Aggiungo company alla Mail di Notifica" sap:VirtualizedContainerService.HintSize="1295.2,3516.8" sap2010:WorkflowViewState.IdRef="Sequence_29">
+    <Sequence DisplayName="Aggiungo company alla Mail di Notifica" sap:VirtualizedContainerService.HintSize="1963,3511" sap2010:WorkflowViewState.IdRef="Sequence_29">
       <sap:WorkflowViewStateService.ViewState>
         <scg:Dictionary x:TypeArguments="x:String, x:Object">
           <x:Boolean x:Key="IsExpanded">True</x:Boolean>
           <x:Boolean x:Key="IsPinned">False</x:Boolean>
         </scg:Dictionary>
       </sap:WorkflowViewStateService.ViewState>
-      <Sequence DisplayName="Aggiungo Tabella al Dict Company" sap:VirtualizedContainerService.HintSize="1272.8,3392" sap2010:WorkflowViewState.IdRef="Sequence_28">
+      <Sequence DisplayName="Aggiungo Tabella al Dict Company" sap:VirtualizedContainerService.HintSize="1901,3400" sap2010:WorkflowViewState.IdRef="Sequence_28">
         <sap:WorkflowViewStateService.ViewState>
           <scg:Dictionary x:TypeArguments="x:String, x:Object">
             <x:Boolean x:Key="IsExpanded">True</x:Boolean>
             <x:Boolean x:Key="IsPinned">False</x:Boolean>
           </scg:Dictionary>
         </sap:WorkflowViewStateService.ViewState>
-        <Assign sap:VirtualizedContainerService.HintSize="1250.4,60" sap2010:WorkflowViewState.IdRef="Assign_14">
+        <Assign sap:VirtualizedContainerService.HintSize="1839,61" sap2010:WorkflowViewState.IdRef="Assign_14">
           <Assign.To>
             <OutArgument x:TypeArguments="x:String">[HTMLDataTablesRow]</OutArgument>
           </Assign.To>
@@ -100,16 +100,16 @@
             <InArgument x:TypeArguments="x:String">[string.Empty]</InArgument>
           </Assign.Value>
         </Assign>
-        <Sequence DisplayName="Creazione Tabella (Riga &amp; Colonna)" sap:VirtualizedContainerService.HintSize="1250.4,3167.2" sap2010:WorkflowViewState.IdRef="Sequence_27">
+        <Sequence DisplayName="Creazione Tabella (Riga &amp; Colonna)" sap:VirtualizedContainerService.HintSize="1839,3188" sap2010:WorkflowViewState.IdRef="Sequence_27">
           <sap:WorkflowViewStateService.ViewState>
             <scg:Dictionary x:TypeArguments="x:String, x:Object">
               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
               <x:Boolean x:Key="IsPinned">False</x:Boolean>
             </scg:Dictionary>
           </sap:WorkflowViewStateService.ViewState>
-          <ui:SendHotkey DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" Activate="True" ClickBeforeTyping="True" DisplayName="Send Hotkey" EmptyField="False" sap:VirtualizedContainerService.HintSize="1228,52.8" sap2010:WorkflowViewState.IdRef="SendHotkey_1" Key="end" KeyModifiers="Ctrl, Win" SendWindowMessages="False" SpecialKey="True">
+          <ui:SendHotkey DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" Activate="True" ClickBeforeTyping="True" DisplayName="Send Hotkey" EmptyField="False" sap:VirtualizedContainerService.HintSize="1777,52" sap2010:WorkflowViewState.IdRef="SendHotkey_1" Key="end" KeyModifiers="Ctrl, Win" SendWindowMessages="False" SpecialKey="True">
             <ui:SendHotkey.Target>
-              <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Selector="&lt;wnd app='saplogon.exe' cls='SAP_FRONTEND_SESSION' title='Inserimento giustificativi da pec' /&gt;&lt;sap id='usr/cntlGRID1/shellcont/shell/shellcont[1]/shell' /&gt;" TimeoutMS="600000" WaitForReady="INTERACTIVE" />
+              <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="7451c740-6387-47f0-a12c-26fb0c8c15f0" Selector="&lt;wnd app='saplogon.exe' cls='SAP_FRONTEND_SESSION' title='Inserimento giustificativi da pec' /&gt;&lt;sap id='usr/cntlGRID1/shellcont/shell/shellcont[1]/shell' /&gt;" TimeoutMS="600000" WaitForReady="INTERACTIVE" />
             </ui:SendHotkey.Target>
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
@@ -118,9 +118,9 @@
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
           </ui:SendHotkey>
-          <ui:SendHotkey DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" Activate="True" ClickBeforeTyping="True" DelayBefore="100000" DisplayName="Send Hotkey" EmptyField="False" sap:VirtualizedContainerService.HintSize="1228,52.8" sap2010:WorkflowViewState.IdRef="SendHotkey_2" Key="up" KeyModifiers="Ctrl" SendWindowMessages="False" SpecialKey="True">
+          <ui:SendHotkey DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" Activate="True" ClickBeforeTyping="True" DelayBefore="100000" DisplayName="Send Hotkey" EmptyField="False" sap:VirtualizedContainerService.HintSize="1777,52" sap2010:WorkflowViewState.IdRef="SendHotkey_2" Key="up" KeyModifiers="Ctrl" SendWindowMessages="False" SpecialKey="True">
             <ui:SendHotkey.Target>
-              <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Selector="&lt;wnd app='saplogon.exe' cls='SAP_FRONTEND_SESSION' title='Inserimento giustificativi da pec' /&gt;&lt;sap id='usr/cntlGRID1/shellcont/shell/shellcont[1]/shell' /&gt;" TimeoutMS="600000" WaitForReady="INTERACTIVE" />
+              <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="15061804-f997-4d39-bbb4-98f5905e34fa" Selector="&lt;wnd app='saplogon.exe' cls='SAP_FRONTEND_SESSION' title='Inserimento giustificativi da pec' /&gt;&lt;sap id='usr/cntlGRID1/shellcont/shell/shellcont[1]/shell' /&gt;" TimeoutMS="600000" WaitForReady="INTERACTIVE" />
             </ui:SendHotkey.Target>
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
@@ -129,18 +129,22 @@
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
           </ui:SendHotkey>
-          <ui:ExtractData NextLinkSelector="{x:Null}" ContinueOnError="True" DataTable="[insertionExtractDataTable]" DelayBetweenPagesMS="300" DisplayName="Extract Structured Data 'Insertion Data'" ExtractMetadata="&lt;extract-table get_columns_name='1' get_empty_columns='1' /&gt;" sap:VirtualizedContainerService.HintSize="1228,52.8" sap2010:WorkflowViewState.IdRef="ExtractData_5" MaxNumberOfResults="0">
+          <ui:ExtractData NextLinkSelector="{x:Null}" SimulateClick="{x:Null}" ContinueOnError="True" DataTable="[insertionExtractDataTable]" DelayBetweenPagesMS="300" DisplayName="Extract Structured Data 'Insertion Data'" ExtractMetadata="&lt;extract-table get_columns_name='1' get_empty_columns='1' /&gt;" sap:VirtualizedContainerService.HintSize="1777,107" sap2010:WorkflowViewState.IdRef="ExtractData_5" MaxNumberOfResults="0">
             <ui:ExtractData.Target>
-              <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" TimeoutMS="{x:Null}" InformativeScreenshot="47875fd719933fb438e28ed4e6b715e0" Selector="&lt;wnd app='saplogon.exe' cls='SAP_FRONTEND_SESSION' title='Inserimento giustificativi da pec' /&gt;&lt;sap id='usr/cntlGRID1/shellcont/shell/shellcont[1]/shell' /&gt;" WaitForReady="INTERACTIVE" />
+              <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="a4356d5c-1220-43dd-8191-7e6cad70076c" InformativeScreenshot="47875fd719933fb438e28ed4e6b715e0" Selector="&lt;wnd app='saplogon.exe' cls='SAP_FRONTEND_SESSION' title='Inserimento giustificativi da pec' /&gt;&lt;sap id='usr/cntlGRID1/shellcont/shell/shellcont[1]/shell' /&gt;" WaitForReady="INTERACTIVE">
+                <ui:Target.TimeoutMS>
+                  <InArgument x:TypeArguments="x:Int32" />
+                </ui:Target.TimeoutMS>
+              </ui:Target>
             </ui:ExtractData.Target>
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                 <x:Boolean x:Key="IsPinned">False</x:Boolean>
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
           </ui:ExtractData>
-          <Assign sap:VirtualizedContainerService.HintSize="1228,60" sap2010:WorkflowViewState.IdRef="Assign_20">
+          <Assign sap:VirtualizedContainerService.HintSize="1777,61" sap2010:WorkflowViewState.IdRef="Assign_20">
             <Assign.To>
               <OutArgument x:TypeArguments="x:String">[Column_HTML_Code]</OutArgument>
             </Assign.To>
@@ -148,7 +152,7 @@
               <InArgument x:TypeArguments="x:String">[string.Empty]</InArgument>
             </Assign.Value>
           </Assign>
-          <ui:ForEach x:TypeArguments="x:String" CurrentIndex="{x:Null}" sap2010:Annotation.AnnotationText="Creo le colonne" DisplayName="For Each" sap:VirtualizedContainerService.HintSize="1228,80.8" sap2010:WorkflowViewState.IdRef="ForEach`1_10" Values="[ColumnName]">
+          <ui:ForEach x:TypeArguments="x:String" CurrentIndex="{x:Null}" sap2010:Annotation.AnnotationText="Creo le colonne" DisplayName="For Each" sap:VirtualizedContainerService.HintSize="1777,83" sap2010:WorkflowViewState.IdRef="ForEach`1_10" Values="[ColumnName]">
             <ui:ForEach.Body>
               <ActivityAction x:TypeArguments="x:String">
                 <ActivityAction.Argument>
@@ -179,7 +183,7 @@
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
           </ui:ForEach>
-          <Assign sap:VirtualizedContainerService.HintSize="1228,60" sap2010:WorkflowViewState.IdRef="Assign_32">
+          <Assign sap:VirtualizedContainerService.HintSize="1777,61" sap2010:WorkflowViewState.IdRef="Assign_32">
             <Assign.To>
               <OutArgument x:TypeArguments="x:String">[Column_HTML_Code]</OutArgument>
             </Assign.To>
@@ -187,19 +191,19 @@
               <InArgument x:TypeArguments="x:String">["&lt;table border = ""1""&gt;"+Column_HTML_Code]</InArgument>
             </Assign.Value>
           </Assign>
-          <ui:ForEachRow CurrentIndex="{x:Null}" sap2010:Annotation.AnnotationText="Creo le righe" DataTable="[insertionExtractDataTable]" DisplayName="For Each Row" sap:VirtualizedContainerService.HintSize="1228,1547.2" sap2010:WorkflowViewState.IdRef="ForEachRow_8">
+          <ui:ForEachRow ColumnNames="{x:Null}" CurrentIndex="{x:Null}" sap2010:Annotation.AnnotationText="Creo le righe" DataTable="[insertionExtractDataTable]" DisplayName="For Each Row" sap:VirtualizedContainerService.HintSize="1777,1492" sap2010:WorkflowViewState.IdRef="ForEachRow_8">
             <ui:ForEachRow.Body>
               <ActivityAction x:TypeArguments="sd:DataRow">
                 <ActivityAction.Argument>
                   <DelegateInArgument x:TypeArguments="sd:DataRow" Name="row" />
                 </ActivityAction.Argument>
-                <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="1197.6,1370.4" sap2010:WorkflowViewState.IdRef="Sequence_26">
+                <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="1743,1340" sap2010:WorkflowViewState.IdRef="Sequence_26">
                   <sap:WorkflowViewStateService.ViewState>
                     <scg:Dictionary x:TypeArguments="x:String, x:Object">
                       <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                     </scg:Dictionary>
                   </sap:WorkflowViewStateService.ViewState>
-                  <Assign sap:VirtualizedContainerService.HintSize="1175.2,60" sap2010:WorkflowViewState.IdRef="Assign_22">
+                  <Assign sap:VirtualizedContainerService.HintSize="1681,61" sap2010:WorkflowViewState.IdRef="Assign_22">
                     <Assign.To>
                       <OutArgument x:TypeArguments="x:String">[RowItem]</OutArgument>
                     </Assign.To>
@@ -207,19 +211,19 @@
                       <InArgument x:TypeArguments="x:String">[string.Empty]</InArgument>
                     </Assign.Value>
                   </Assign>
-                  <ui:ForEach x:TypeArguments="x:String" CurrentIndex="{x:Null}" sap2010:Annotation.AnnotationText="this cycle allows us to cycle on the various columns" DisplayName="For Each" sap:VirtualizedContainerService.HintSize="1175.2,1045.6" sap2010:WorkflowViewState.IdRef="ForEach`1_11" Values="[ColumnName]">
+                  <ui:ForEach x:TypeArguments="x:String" CurrentIndex="{x:Null}" sap2010:Annotation.AnnotationText="this cycle allows us to cycle on the various columns" DisplayName="For Each" sap:VirtualizedContainerService.HintSize="1681,1027" sap2010:WorkflowViewState.IdRef="ForEach`1_11" Values="[ColumnName]">
                     <ui:ForEach.Body>
                       <ActivityAction x:TypeArguments="x:String">
                         <ActivityAction.Argument>
                           <DelegateInArgument x:TypeArguments="x:String" Name="item" />
                         </ActivityAction.Argument>
-                        <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="1159.2,883.2" sap2010:WorkflowViewState.IdRef="Sequence_25">
+                        <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="1645,871" sap2010:WorkflowViewState.IdRef="Sequence_25">
                           <sap:WorkflowViewStateService.ViewState>
                             <scg:Dictionary x:TypeArguments="x:String, x:Object">
                               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                             </scg:Dictionary>
                           </sap:WorkflowViewStateService.ViewState>
-                          <If Condition="[not(system.String.IsNullOrEmpty(row(&quot;Err.&quot;).ToString)) or not(system.String.IsNullOrWhiteSpace(row(&quot;Err.&quot;).ToString))]" sap:VirtualizedContainerService.HintSize="1136.8,758.4" sap2010:WorkflowViewState.IdRef="If_7">
+                          <If Condition="[not(system.String.IsNullOrEmpty(row(&quot;Err.&quot;).ToString)) or not(system.String.IsNullOrWhiteSpace(row(&quot;Err.&quot;).ToString))]" sap:VirtualizedContainerService.HintSize="1583,760" sap2010:WorkflowViewState.IdRef="If_7">
                             <sap:WorkflowViewStateService.ViewState>
                               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -227,21 +231,21 @@
                               </scg:Dictionary>
                             </sap:WorkflowViewStateService.ViewState>
                             <If.Then>
-                              <Sequence sap:VirtualizedContainerService.HintSize="846.4,608.8" sap2010:WorkflowViewState.IdRef="Sequence_37">
+                              <Sequence sap:VirtualizedContainerService.HintSize="1138,601" sap2010:WorkflowViewState.IdRef="Sequence_37">
                                 <sap:WorkflowViewStateService.ViewState>
                                   <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                     <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                                   </scg:Dictionary>
                                 </sap:WorkflowViewStateService.ViewState>
-                                <If Condition="[row(&quot;Err.&quot;).ToString = &quot;W&quot;]" sap:VirtualizedContainerService.HintSize="824,484" sap2010:WorkflowViewState.IdRef="If_9">
+                                <If Condition="[row(&quot;Err.&quot;).ToString = &quot;W&quot;]" sap:VirtualizedContainerService.HintSize="1076,490" sap2010:WorkflowViewState.IdRef="If_9">
                                   <If.Then>
-                                    <Sequence sap:VirtualizedContainerService.HintSize="265.6,184.8" sap2010:WorkflowViewState.IdRef="Sequence_36">
+                                    <Sequence sap:VirtualizedContainerService.HintSize="400,172" sap2010:WorkflowViewState.IdRef="Sequence_36">
                                       <sap:WorkflowViewStateService.ViewState>
                                         <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                           <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                                         </scg:Dictionary>
                                       </sap:WorkflowViewStateService.ViewState>
-                                      <Assign sap:VirtualizedContainerService.HintSize="243.2,60" sap2010:WorkflowViewState.IdRef="Assign_36">
+                                      <Assign sap:VirtualizedContainerService.HintSize="338,61" sap2010:WorkflowViewState.IdRef="Assign_36">
                                         <Assign.To>
                                           <OutArgument x:TypeArguments="x:String">[RowItem]</OutArgument>
                                         </Assign.To>
@@ -252,15 +256,15 @@
                                     </Sequence>
                                   </If.Then>
                                   <If.Else>
-                                    <Sequence sap:VirtualizedContainerService.HintSize="533.6,334.4" sap2010:WorkflowViewState.IdRef="Sequence_33">
+                                    <Sequence sap:VirtualizedContainerService.HintSize="631,331" sap2010:WorkflowViewState.IdRef="Sequence_33">
                                       <sap:WorkflowViewStateService.ViewState>
                                         <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                           <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                                         </scg:Dictionary>
                                       </sap:WorkflowViewStateService.ViewState>
-                                      <If Condition="[String.join(&quot;,&quot;,Row.itemArray).Contains(&quot;Giustificativo di malattia già esistente in Sap&quot;)]" sap:VirtualizedContainerService.HintSize="511.2,209.6" sap2010:WorkflowViewState.IdRef="If_10">
+                                      <If Condition="[String.join(&quot;,&quot;,Row.itemArray).Contains(&quot;Giustificativo di malattia già esistente in Sap&quot;)]" sap:VirtualizedContainerService.HintSize="569,220" sap2010:WorkflowViewState.IdRef="If_10">
                                         <If.Then>
-                                          <Assign sap:VirtualizedContainerService.HintSize="243.2,60" sap2010:WorkflowViewState.IdRef="Assign_37">
+                                          <Assign sap:VirtualizedContainerService.HintSize="262,61" sap2010:WorkflowViewState.IdRef="Assign_37">
                                             <Assign.To>
                                               <OutArgument x:TypeArguments="x:String">[RowItem]</OutArgument>
                                             </Assign.To>
@@ -270,7 +274,7 @@
                                           </Assign>
                                         </If.Then>
                                         <If.Else>
-                                          <Assign sap:VirtualizedContainerService.HintSize="243.2,60" sap2010:WorkflowViewState.IdRef="Assign_23">
+                                          <Assign sap:VirtualizedContainerService.HintSize="262,61" sap2010:WorkflowViewState.IdRef="Assign_23">
                                             <Assign.To>
                                               <OutArgument x:TypeArguments="x:String">[RowItem]</OutArgument>
                                             </Assign.To>
@@ -286,13 +290,13 @@
                               </Sequence>
                             </If.Then>
                             <If.Else>
-                              <Sequence sap:VirtualizedContainerService.HintSize="265.6,184.8" sap2010:WorkflowViewState.IdRef="Sequence_38">
+                              <Sequence sap:VirtualizedContainerService.HintSize="400,172" sap2010:WorkflowViewState.IdRef="Sequence_38">
                                 <sap:WorkflowViewStateService.ViewState>
                                   <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                     <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                                   </scg:Dictionary>
                                 </sap:WorkflowViewStateService.ViewState>
-                                <Assign sap:VirtualizedContainerService.HintSize="243.2,60" sap2010:WorkflowViewState.IdRef="Assign_28">
+                                <Assign sap:VirtualizedContainerService.HintSize="338,61" sap2010:WorkflowViewState.IdRef="Assign_28">
                                   <Assign.To>
                                     <OutArgument x:TypeArguments="x:String">[RowItem]</OutArgument>
                                   </Assign.To>
@@ -314,7 +318,7 @@
                       </scg:Dictionary>
                     </sap:WorkflowViewStateService.ViewState>
                   </ui:ForEach>
-                  <Assign sap:VirtualizedContainerService.HintSize="1175.2,60" sap2010:WorkflowViewState.IdRef="Assign_25">
+                  <Assign sap:VirtualizedContainerService.HintSize="1681,61" sap2010:WorkflowViewState.IdRef="Assign_25">
                     <Assign.To>
                       <OutArgument x:TypeArguments="x:String">[HTMLDataTablesRow]</OutArgument>
                     </Assign.To>
@@ -333,7 +337,7 @@
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
           </ui:ForEachRow>
-          <Assign sap:VirtualizedContainerService.HintSize="1228,60" sap2010:WorkflowViewState.IdRef="Assign_31">
+          <Assign sap:VirtualizedContainerService.HintSize="1777,61" sap2010:WorkflowViewState.IdRef="Assign_31">
             <Assign.To>
               <OutArgument x:TypeArguments="x:String">[out_HTMLDataTablesRow]</OutArgument>
             </Assign.To>
@@ -341,15 +345,15 @@
               <InArgument x:TypeArguments="x:String">[Column_HTML_Code+HTMLDataTablesRow+"&lt;/table&gt;"]</InArgument>
             </Assign.Value>
           </Assign>
-          <If Condition="[system.String.IsNullOrEmpty(in_ErrorOrConflictMessages) or system.String.IsNullOrWhiteSpace(in_ErrorOrConflictMessages)]" sap:VirtualizedContainerService.HintSize="1228,693.6" sap2010:WorkflowViewState.IdRef="If_8">
+          <If Condition="[system.String.IsNullOrEmpty(in_ErrorOrConflictMessages) or system.String.IsNullOrWhiteSpace(in_ErrorOrConflictMessages)]" sap:VirtualizedContainerService.HintSize="1777,668" sap2010:WorkflowViewState.IdRef="If_8">
             <If.Else>
-              <Sequence sap:VirtualizedContainerService.HintSize="309.6,544" sap2010:WorkflowViewState.IdRef="Sequence_35">
+              <Sequence sap:VirtualizedContainerService.HintSize="498,509" sap2010:WorkflowViewState.IdRef="Sequence_35">
                 <sap:WorkflowViewStateService.ViewState>
                   <scg:Dictionary x:TypeArguments="x:String, x:Object">
                     <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                   </scg:Dictionary>
                 </sap:WorkflowViewStateService.ViewState>
-                <Assign sap:VirtualizedContainerService.HintSize="287.2,60" sap2010:WorkflowViewState.IdRef="Assign_33">
+                <Assign sap:VirtualizedContainerService.HintSize="436,61" sap2010:WorkflowViewState.IdRef="Assign_33">
                   <Assign.To>
                     <OutArgument x:TypeArguments="x:String">[out_HTMLDataTablesRow]</OutArgument>
                   </Assign.To>
@@ -357,19 +361,19 @@
                     <InArgument x:TypeArguments="x:String">[Column_HTML_Code+HTMLDataTablesRow+"&lt;/table&gt;"]</InArgument>
                   </Assign.Value>
                 </Assign>
-                <ui:ForEach x:TypeArguments="x:Object" CurrentIndex="{x:Null}" DisplayName="For Each" sap:VirtualizedContainerService.HintSize="287.2,319.2" sap2010:WorkflowViewState.IdRef="ForEach`1_12" Values="[in_ErrorOrConflictMessages.Split({&quot;;&quot;}, stringsplitoptions.RemoveEmptyEntries)]">
+                <ui:ForEach x:TypeArguments="x:Object" CurrentIndex="{x:Null}" DisplayName="For Each" sap:VirtualizedContainerService.HintSize="436,297" sap2010:WorkflowViewState.IdRef="ForEach`1_12" Values="[in_ErrorOrConflictMessages.Split({&quot;;&quot;}, stringsplitoptions.RemoveEmptyEntries)]">
                   <ui:ForEach.Body>
                     <ActivityAction x:TypeArguments="x:Object">
                       <ActivityAction.Argument>
                         <DelegateInArgument x:TypeArguments="x:Object" Name="item" />
                       </ActivityAction.Argument>
-                      <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="265.6,184.8" sap2010:WorkflowViewState.IdRef="Sequence_34">
+                      <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="400,172" sap2010:WorkflowViewState.IdRef="Sequence_34">
                         <sap:WorkflowViewStateService.ViewState>
                           <scg:Dictionary x:TypeArguments="x:String, x:Object">
                             <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                           </scg:Dictionary>
                         </sap:WorkflowViewStateService.ViewState>
-                        <Assign sap:VirtualizedContainerService.HintSize="243.2,60" sap2010:WorkflowViewState.IdRef="Assign_35">
+                        <Assign sap:VirtualizedContainerService.HintSize="338,61" sap2010:WorkflowViewState.IdRef="Assign_35">
                           <Assign.To>
                             <OutArgument x:TypeArguments="x:String">[out_HTMLDataTablesRow]</OutArgument>
                           </Assign.To>
@@ -384,7 +388,7 @@
               </Sequence>
             </If.Else>
           </If>
-          <ui:ClearDataTable DataTable="[insertionExtractDataTable]" DisplayName="Clear Data Table" sap:VirtualizedContainerService.HintSize="1228,22.4" sap2010:WorkflowViewState.IdRef="ClearDataTable_2" />
+          <ui:ClearDataTable DataTable="[insertionExtractDataTable]" DisplayName="Clear Data Table" sap:VirtualizedContainerService.HintSize="1777,80" sap2010:WorkflowViewState.IdRef="ClearDataTable_2" />
         </Sequence>
       </Sequence>
     </Sequence>

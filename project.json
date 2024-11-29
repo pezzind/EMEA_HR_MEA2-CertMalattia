@@ -1,12 +1,14 @@
 {
-  "name": "ABS-CertMalattia",
+  "name": "ABS-CertMalattia-11-24",
+  "projectId": "4d443754-0d5c-4f18-a11d-972b9b8853c1",
   "description": "Blank Process",
-  "main": "CertificatoMalattia_Main.xaml",
+  "main": "CertificatoMalattia_Worker.xaml",
   "dependencies": {
     "Microsoft.Activities": "[1.0.1]",
     "Microsoft.Activities.Extensions": "[2.0.6.9]",
     "UiPath.Excel.Activities": "[2.16.2]",
     "UiPath.Mail.Activities": "[1.9.3]",
+    "UiPath.MicrosoftOffice365.Activities": "2.2.7",
     "UiPath.System.Activities": "[21.10.4]",
     "UiPath.UIAutomation.Activities": "[23.1.0-preview]",
     "UiPath.WebAPI.Activities": "1.4.4"
@@ -15,7 +17,7 @@
   "entitiesStores": [],
   "schemaVersion": "4.0",
   "studioVersion": "22.4.3.0",
-  "projectVersion": "2.1.7",
+  "projectVersion": "1.0.10",
   "runtimeOptions": {
     "autoDispose": false,
     "netFrameworkLazyLoading": false,
@@ -23,6 +25,7 @@
     "isAttended": false,
     "requiresUserInteraction": true,
     "supportsPersistence": false,
+    "workflowSerialization": "DataContract",
     "excludedLoggedData": [
       "Private:*",
       "*password*"
@@ -44,7 +47,7 @@
       "ignoredFiles": []
     },
     "fileInfoCollection": [],
-    "modernBehavior": true
+    "saveToCloud": false
   },
   "arguments": {
     "input": [],
@@ -55,6 +58,18 @@
     {
       "filePath": "CertificatoMalattia_Main.xaml",
       "uniqueId": "8971e414-0428-46c9-bff9-74c6f10ab452",
+      "input": [],
+      "output": []
+    },
+    {
+      "filePath": "CertificatoMalattia_Loader.xaml",
+      "uniqueId": "4217ed51-4f8c-4a08-bea0-5d7338ceb9cc",
+      "input": [],
+      "output": []
+    },
+    {
+      "filePath": "CertificatoMalattia_Worker.xaml",
+      "uniqueId": "b82b979c-20dc-47b1-b480-0885b4ec542e",
       "input": [],
       "output": []
     }

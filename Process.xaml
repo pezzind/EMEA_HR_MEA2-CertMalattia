@@ -1,13 +1,17 @@
-<Activity mc:Ignorable="sap sap2010" x:Class="Process" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:mva="clr-namespace:Microsoft.VisualBasic.Activities;assembly=System.Activities" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=mscorlib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=mscorlib" xmlns:ss="clr-namespace:System.Security;assembly=mscorlib" xmlns:ucas="clr-namespace:UiPath.Core.Activities.SAP;assembly=UiPath.UiAutomation.Activities" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+<Activity mc:Ignorable="sap sap2010" x:Class="Process" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:mva="clr-namespace:Microsoft.VisualBasic.Activities;assembly=System.Activities" xmlns:s="clr-namespace:System;assembly=mscorlib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=mscorlib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=mscorlib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data" xmlns:ss="clr-namespace:System.Security;assembly=mscorlib" xmlns:ucas="clr-namespace:UiPath.Core.Activities.SAP;assembly=UiPath.UiAutomation.Activities" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
   <x:Members>
     <x:Property sap2010:Annotation.AnnotationText="Transaction item to be processed." Name="in_TransactionItem" Type="InArgument(ui:QueueItem)" />
     <x:Property sap2010:Annotation.AnnotationText="Dictionary structure to store configuration data." Name="in_Config" Type="InArgument(scg:Dictionary(x:String, x:Object))" />
     <x:Property Name="in_certItem" Type="InArgument(scg:Dictionary(x:String, x:String))" />
+    <x:Property Name="in_UseCasesC" Type="InArgument(sd:DataTable)" />
+    <x:Property Name="in_UseCasesI" Type="InArgument(sd:DataTable)" />
+    <x:Property Name="in_ExcelPath" Type="InArgument(x:String)" />
+    <x:Property Name="out_AddQueueItem" Type="OutArgument(x:Boolean)" />
   </x:Members>
   <mva:VisualBasic.Settings>
     <x:Null />
   </mva:VisualBasic.Settings>
-  <sap:VirtualizedContainerService.HintSize>1076,2437</sap:VirtualizedContainerService.HintSize>
+  <sap:VirtualizedContainerService.HintSize>1498,4372</sap:VirtualizedContainerService.HintSize>
   <sap2010:WorkflowViewState.IdRef>ProcessTransaction_1</sap2010:WorkflowViewState.IdRef>
   <TextExpression.NamespacesForImplementation>
     <scg:List x:TypeArguments="x:String" Capacity="52">
@@ -46,44 +50,55 @@
       <x:String>UiPath.Shared.Activities</x:String>
       <x:String>System.ComponentModel</x:String>
       <x:String>System.Net</x:String>
+      <x:String>System.Xml.Serialization</x:String>
+      <x:String>UiPath.UIAutomationNext.Contracts</x:String>
+      <x:String>UiPath.UIAutomationNext.Models.CV</x:String>
+      <x:String>UiPath.Core.Activities.Orchestrator</x:String>
     </scg:List>
   </TextExpression.NamespacesForImplementation>
   <TextExpression.ReferencesForImplementation>
     <sco:Collection x:TypeArguments="AssemblyReference">
-      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>Microsoft.Bcl.AsyncInterfaces</AssemblyReference>
       <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualStudio.Services.Common</AssemblyReference>
       <AssemblyReference>mscorlib</AssemblyReference>
-      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>NPOI</AssemblyReference>
+      <AssemblyReference>PresentationCore</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
       <AssemblyReference>System</AssemblyReference>
-      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Composition</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
       <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System.Data.Entity</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Linq.Async</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Memory.Data</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization</AssemblyReference>
+      <AssemblyReference>System.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.ValueTuple</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
       <AssemblyReference>System.Xml</AssemblyReference>
       <AssemblyReference>System.Xml.Linq</AssemblyReference>
-      <AssemblyReference>PresentationFramework</AssemblyReference>
-      <AssemblyReference>WindowsBase</AssemblyReference>
-      <AssemblyReference>PresentationCore</AssemblyReference>
-      <AssemblyReference>System.Xaml</AssemblyReference>
-      <AssemblyReference>System.ComponentModel.Composition</AssemblyReference>
-      <AssemblyReference>System.ServiceModel</AssemblyReference>
-      <AssemblyReference>Microsoft.VisualStudio.Services.Common</AssemblyReference>
-      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
-      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
-      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
-      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
-      <AssemblyReference>System.Memory</AssemblyReference>
-      <AssemblyReference>Microsoft.Bcl.AsyncInterfaces</AssemblyReference>
-      <AssemblyReference>System.ValueTuple</AssemblyReference>
-      <AssemblyReference>NPOI</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
       <AssemblyReference>UiPath.Mail</AssemblyReference>
-      <AssemblyReference>UiPath.System.Activities.Design</AssemblyReference>
-      <AssemblyReference>System.Runtime.Serialization</AssemblyReference>
-      <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
+      <AssemblyReference>UiPath.Mail.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Activities</AssemblyReference>
       <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
       <AssemblyReference>UiPath.UIAutomationNext</AssemblyReference>
       <AssemblyReference>UiPath.UIAutomationNext.Activities</AssemblyReference>
-      <AssemblyReference>UiPath.Mail.Activities</AssemblyReference>
-      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
-      <AssemblyReference>UiPath.OCR.Activities</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
       <AssemblyReference>System.Runtime.WindowsRuntime</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
@@ -100,55 +115,62 @@
       <sap2010:ViewStateData sap:VirtualizedContainerService.HintSize="240,531" Id="ProcessTransaction_1" />
     </sap2010:ViewStateManager>
   </sap2010:WorkflowViewState.ViewStateManager>
-  <Sequence sap2010:Annotation.AnnotationText="Invoke major steps of the business process, which are usually implemented by different workflows.&#xA;&#xA;If a BusinessRuleException is thrown, the transaction will be skipped. &#xA;If another kind of exception (ApplicationException) occurs, the current transaction can be retried. " DisplayName="Process cert" sap:VirtualizedContainerService.HintSize="965,2372" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence sap2010:Annotation.AnnotationText="Invoke major steps of the business process, which are usually implemented by different workflows.&#xA;&#xA;If a BusinessRuleException is thrown, the transaction will be skipped. &#xA;If another kind of exception (ApplicationException) occurs, the current transaction can be retried. " DisplayName="Process cert" sap:VirtualizedContainerService.HintSize="1174,4267" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
       <Variable x:TypeArguments="x:String" Name="tempFileName" />
       <Variable x:TypeArguments="x:String" Name="sapUser" />
       <Variable x:TypeArguments="ss:SecureString" Name="sapSecurePwd" />
       <Variable x:TypeArguments="scg:Dictionary(x:String, x:String)" Name="certData" />
+      <Variable x:TypeArguments="x:String" Name="FilePath" />
     </Sequence.Variables>
     <sap:WorkflowViewStateService.ViewState>
       <scg:Dictionary x:TypeArguments="x:String, x:Object">
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+        <x:Boolean x:Key="IsAnnotationDocked">False</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
-    <If Condition="[IsNothing(in_transactionItem)]" sap:VirtualizedContainerService.HintSize="903,515" sap2010:WorkflowViewState.IdRef="If_1">
+    <If Condition="[IsNothing(in_transactionItem)]" sap:VirtualizedContainerService.HintSize="1112,1644" sap2010:WorkflowViewState.IdRef="If_1">
       <If.Then>
-        <Sequence DisplayName="Received local cert item" sap:VirtualizedContainerService.HintSize="396,356" sap2010:WorkflowViewState.IdRef="Sequence_7">
+        <Sequence DisplayName="Received local cert item" sap:VirtualizedContainerService.HintSize="496,478" sap2010:WorkflowViewState.IdRef="Sequence_7">
           <sap:WorkflowViewStateService.ViewState>
             <scg:Dictionary x:TypeArguments="x:String, x:Object">
               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
             </scg:Dictionary>
           </sap:WorkflowViewStateService.ViewState>
-          <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="334,92" sap2010:WorkflowViewState.IdRef="LogMessage_6" Level="Info" Message="[&quot;Received local cert item&quot;]" />
-          <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Invoke clone dictionary" sap:VirtualizedContainerService.HintSize="334,113" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_5" UnSafe="False" WorkflowFileName="CloneDictionaryOfS.xaml">
+          <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="434,92" sap2010:WorkflowViewState.IdRef="LogMessage_6" Level="Info" Message="[&quot;Received local cert item&quot;]" />
+          <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Invoke clone dictionary" sap:VirtualizedContainerService.HintSize="434,113" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_5" UnSafe="False" WorkflowFileName="CloneDictionaryOfS.xaml">
             <ui:InvokeWorkflowFile.Arguments>
-              <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="in_Dict">
-                <mva:VisualBasicValue x:TypeArguments="scg:Dictionary(x:String, x:String)" ExpressionText="in_certItem" />
-              </InArgument>
-              <OutArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="out_clonedDict">
-                <mva:VisualBasicReference x:TypeArguments="scg:Dictionary(x:String, x:String)" ExpressionText="certData" />
-              </OutArgument>
+              <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="in_Dict">[in_certItem]</InArgument>
+              <OutArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="out_clonedDict">[certData]</OutArgument>
+              <InArgument x:TypeArguments="sd:DataTable" x:Key="in_UseCases">[in_UseCasesC]</InArgument>
             </ui:InvokeWorkflowFile.Arguments>
           </ui:InvokeWorkflowFile>
+          <Assign sap:VirtualizedContainerService.HintSize="434,82" sap2010:WorkflowViewState.IdRef="Assign_6">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:String">[tempFileName]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:String">[certData("xmlFileName")]</InArgument>
+            </Assign.Value>
+          </Assign>
         </Sequence>
       </If.Then>
       <If.Else>
-        <Sequence DisplayName="Received transaction item" sap:VirtualizedContainerService.HintSize="462,324" sap2010:WorkflowViewState.IdRef="Sequence_8">
+        <Sequence DisplayName="Received transaction item" sap:VirtualizedContainerService.HintSize="558,1484" sap2010:WorkflowViewState.IdRef="Sequence_8">
           <sap:WorkflowViewStateService.ViewState>
             <scg:Dictionary x:TypeArguments="x:String, x:Object">
               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
             </scg:Dictionary>
           </sap:WorkflowViewStateService.ViewState>
-          <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="400,92" sap2010:WorkflowViewState.IdRef="LogMessage_7" Level="Info" Message="[&quot;Received transaction item&quot;]" />
-          <Sequence DisplayName="Extract contents of transaction item" sap:VirtualizedContainerService.HintSize="400,81" sap2010:WorkflowViewState.IdRef="Sequence_2">
+          <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="496,92" sap2010:WorkflowViewState.IdRef="LogMessage_7" Level="Info" Message="[&quot;Received transaction item&quot;]" />
+          <Sequence DisplayName="Extract contents of transaction item" sap:VirtualizedContainerService.HintSize="496,1088" sap2010:WorkflowViewState.IdRef="Sequence_2">
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                 <x:Boolean x:Key="IsPinned">False</x:Boolean>
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
-            <Assign sap:VirtualizedContainerService.HintSize="338,61" sap2010:WorkflowViewState.IdRef="Assign_5">
+            <Assign sap:VirtualizedContainerService.HintSize="434,82" sap2010:WorkflowViewState.IdRef="Assign_5">
               <Assign.To>
                 <OutArgument x:TypeArguments="scg:Dictionary(x:String, x:String)">[certData]</OutArgument>
               </Assign.To>
@@ -156,7 +178,7 @@
                 <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)">[new Dictionary(of String, String)]</InArgument>
               </Assign.Value>
             </Assign>
-            <Assign sap:VirtualizedContainerService.HintSize="338,61" sap2010:WorkflowViewState.IdRef="Assign_1">
+            <Assign sap:VirtualizedContainerService.HintSize="434,82" sap2010:WorkflowViewState.IdRef="Assign_1">
               <Assign.To>
                 <OutArgument x:TypeArguments="x:String">[certData("certId")]</OutArgument>
               </Assign.To>
@@ -164,7 +186,7 @@
                 <InArgument x:TypeArguments="x:String">[in_TransactionItem.SpecificContent("certId").toString]</InArgument>
               </Assign.Value>
             </Assign>
-            <Assign sap:VirtualizedContainerService.HintSize="338,61" sap2010:WorkflowViewState.IdRef="Assign_2">
+            <Assign sap:VirtualizedContainerService.HintSize="434,82" sap2010:WorkflowViewState.IdRef="Assign_2">
               <Assign.To>
                 <OutArgument x:TypeArguments="x:String">[certData("certType")]</OutArgument>
               </Assign.To>
@@ -172,7 +194,8 @@
                 <InArgument x:TypeArguments="x:String">[in_TransactionItem.SpecificContent("certType").toString]</InArgument>
               </Assign.Value>
             </Assign>
-            <Assign sap:VirtualizedContainerService.HintSize="338,61" sap2010:WorkflowViewState.IdRef="Assign_3">
+            <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="434,92" sap2010:WorkflowViewState.IdRef="LogMessage_11" Level="Info" Message="[&quot;certy type&quot; + certData(&quot;certType&quot;).ToString]" />
+            <Assign sap:VirtualizedContainerService.HintSize="434,82" sap2010:WorkflowViewState.IdRef="Assign_3">
               <Assign.To>
                 <OutArgument x:TypeArguments="x:String">[certData("visitType")]</OutArgument>
               </Assign.To>
@@ -180,7 +203,7 @@
                 <InArgument x:TypeArguments="x:String">[in_TransactionItem.SpecificContent("visitType").toString]</InArgument>
               </Assign.Value>
             </Assign>
-            <Assign sap:VirtualizedContainerService.HintSize="338,61" sap2010:WorkflowViewState.IdRef="Assign_4">
+            <Assign sap:VirtualizedContainerService.HintSize="434,82" sap2010:WorkflowViewState.IdRef="Assign_4">
               <Assign.To>
                 <OutArgument x:TypeArguments="x:String">[certData("xmlFileName")]</OutArgument>
               </Assign.To>
@@ -188,122 +211,63 @@
                 <InArgument x:TypeArguments="x:String">[in_TransactionItem.SpecificContent("xmlFileName").toString]</InArgument>
               </Assign.Value>
             </Assign>
-            <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Invoke Workflow File" sap:VirtualizedContainerService.HintSize="338,113" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_3" UnSafe="False" WorkflowFileName="DumpDictionaryOfS.xaml">
+            <Assign sap:VirtualizedContainerService.HintSize="434,82" sap2010:WorkflowViewState.IdRef="Assign_7">
+              <Assign.To>
+                <OutArgument x:TypeArguments="x:String">[certData("companyName")]</OutArgument>
+              </Assign.To>
+              <Assign.Value>
+                <InArgument x:TypeArguments="x:String">[in_TransactionItem.SpecificContent("companyName").toString]</InArgument>
+              </Assign.Value>
+            </Assign>
+            <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Invoke Workflow File" sap:VirtualizedContainerService.HintSize="434,113" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_3" UnSafe="False" WorkflowFileName="DumpDictionaryOfS.xaml">
               <ui:InvokeWorkflowFile.Arguments>
                 <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="in_Dict">[certData]</InArgument>
               </ui:InvokeWorkflowFile.Arguments>
             </ui:InvokeWorkflowFile>
           </Sequence>
+          <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Get XML and write to temp file" sap:VirtualizedContainerService.HintSize="496,113" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_1" UnSafe="False" WorkflowFileName="RetrieveCertXMLFromStorage.xaml">
+            <ui:InvokeWorkflowFile.Arguments>
+              <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="in_config">[in_Config]</InArgument>
+              <OutArgument x:TypeArguments="x:String" x:Key="out_tempFileName">[tempFileName]</OutArgument>
+              <InArgument x:TypeArguments="x:String" x:Key="in_certId">[certData("certId")]</InArgument>
+            </ui:InvokeWorkflowFile.Arguments>
+          </ui:InvokeWorkflowFile>
         </Sequence>
       </If.Else>
     </If>
-    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Get XML and write to temp file" sap:VirtualizedContainerService.HintSize="903,113" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_1" UnSafe="False" WorkflowFileName="RetrieveCertXMLFromStorage.xaml">
-      <ui:InvokeWorkflowFile.Arguments>
-        <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="in_config">[in_Config]</InArgument>
-        <OutArgument x:TypeArguments="x:String" x:Key="out_tempFileName">[tempFileName]</OutArgument>
-        <InArgument x:TypeArguments="x:String" x:Key="in_certId">[certData("certId")]</InArgument>
-      </ui:InvokeWorkflowFile.Arguments>
-    </ui:InvokeWorkflowFile>
-    <Sequence DisplayName="SAP GUI startup" sap:VirtualizedContainerService.HintSize="903,1258" sap2010:WorkflowViewState.IdRef="Sequence_3">
-      <sap:WorkflowViewStateService.ViewState>
-        <scg:Dictionary x:TypeArguments="x:String, x:Object">
-          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-          <x:Boolean x:Key="IsPinned">False</x:Boolean>
-        </scg:Dictionary>
-      </sap:WorkflowViewStateService.ViewState>
-      <ui:GetRobotCredential TimeoutMS="{x:Null}" AssetName="abs.crml.sap.credentials" DisplayName="Get SAP Credential" sap:VirtualizedContainerService.HintSize="338,80" sap2010:WorkflowViewState.IdRef="GetRobotCredential_1" Password="[sapSecurePwd]" Username="[sapUser]" />
-      <ui:StartProcess Arguments="{x:Null}" WorkingDirectory="{x:Null}" DisplayName="Start SAP GUI" FileName="[in_Config(&quot;abs.crml.sapgui.path&quot;).ToString]" sap:VirtualizedContainerService.HintSize="338,88" sap2010:WorkflowViewState.IdRef="StartProcess_1" />
-      <ui:ClickText ContinueOnError="{x:Null}" DelayBefore="{x:Null}" DelayMS="{x:Null}" FormattedText="{x:Null}" SendWindowMessages="{x:Null}" ClickType="CLICK_DOUBLE" DisplayName="Select SAP System" sap:VirtualizedContainerService.HintSize="338,135" sap2010:WorkflowViewState.IdRef="ClickText_1" KeyModifiers="None" MouseButton="BTN_LEFT" Occurrence="1" Text="[in_Config(&quot;abs.crml.sap.system&quot;).ToString]">
-        <ui:ClickText.CursorPosition>
-          <ui:CursorPosition Position="Center">
-            <ui:CursorPosition.OffsetX>
-              <InArgument x:TypeArguments="x:Int32" />
-            </ui:CursorPosition.OffsetX>
-            <ui:CursorPosition.OffsetY>
-              <InArgument x:TypeArguments="x:Int32" />
-            </ui:CursorPosition.OffsetY>
-          </ui:CursorPosition>
-        </ui:ClickText.CursorPosition>
-        <ui:ClickText.Target>
-          <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="26fd70b0-0cbb-44d1-9bff-2d1761bcbf31" InformativeScreenshot="39b8582851c0f318e6354953950288b4" Selector="&lt;wnd app='saplogon.exe' cls='#32770' title='SAP Logon 770' /&gt;&lt;wnd ctrlid='5002' title='myContainer' /&gt;&lt;wnd ctrlid='1008' /&gt;&lt;ctrl role='list' /&gt;">
-            <ui:Target.TimeoutMS>
-              <InArgument x:TypeArguments="x:Int32" />
-            </ui:Target.TimeoutMS>
-            <ui:Target.WaitForReady>
-              <InArgument x:TypeArguments="ui:WaitForReady" />
-            </ui:Target.WaitForReady>
-          </ui:Target>
-        </ui:ClickText.Target>
-      </ui:ClickText>
-      <ui:TypeInto AlterIfDisabled="{x:Null}" ClickBeforeTyping="{x:Null}" DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" EmptyField="{x:Null}" SendWindowMessages="{x:Null}" SimulateType="{x:Null}" Activate="True" DisplayName="Type username" sap:VirtualizedContainerService.HintSize="338,135" sap2010:WorkflowViewState.IdRef="TypeInto_2" Text="[sapUser]">
-        <ui:TypeInto.Target>
-          <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="6ad18cc2-ddaf-41d4-a366-a6611a5e7706" InformativeScreenshot="c2ddc6350f6431a04d522c64b87cca7b" Selector="&lt;wnd app='saplogon.exe' cls='SAP_FRONTEND_SESSION' title='SAP' /&gt;&lt;sap id='usr/txtRSYST-BNAME' /&gt;">
-            <ui:Target.TimeoutMS>
-              <InArgument x:TypeArguments="x:Int32" />
-            </ui:Target.TimeoutMS>
-            <ui:Target.WaitForReady>
-              <InArgument x:TypeArguments="ui:WaitForReady" />
-            </ui:Target.WaitForReady>
-          </ui:Target>
-        </ui:TypeInto.Target>
-      </ui:TypeInto>
-      <ui:TypeInto AlterIfDisabled="{x:Null}" ClickBeforeTyping="{x:Null}" DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" EmptyField="{x:Null}" SendWindowMessages="{x:Null}" SimulateType="{x:Null}" Activate="True" DisplayName="Type pwd" sap:VirtualizedContainerService.HintSize="338,135" sap2010:WorkflowViewState.IdRef="TypeInto_3" Text="[new System.Net.NetworkCredential(string.Empty, sapSecurePwd).Password]">
-        <ui:TypeInto.Target>
-          <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="fb253ed0-3814-423d-b891-457fef45ae40" InformativeScreenshot="cd913322753068c139ab672d84bf200a" Selector="&lt;wnd app='saplogon.exe' cls='SAP_FRONTEND_SESSION' title='SAP' /&gt;&lt;sap id='usr/pwdRSYST-BCODE' /&gt;">
-            <ui:Target.TimeoutMS>
-              <InArgument x:TypeArguments="x:Int32" />
-            </ui:Target.TimeoutMS>
-            <ui:Target.WaitForReady>
-              <InArgument x:TypeArguments="ui:WaitForReady" />
-            </ui:Target.WaitForReady>
-          </ui:Target>
-        </ui:TypeInto.Target>
-      </ui:TypeInto>
-      <ui:TypeInto AlterIfDisabled="{x:Null}" ClickBeforeTyping="{x:Null}" DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" EmptyField="{x:Null}" SendWindowMessages="{x:Null}" SimulateType="{x:Null}" Activate="True" DisplayName="Type language" sap:VirtualizedContainerService.HintSize="338,135" sap2010:WorkflowViewState.IdRef="TypeInto_4" Text="IT">
-        <ui:TypeInto.Target>
-          <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="c29cc00b-4ff0-4c7d-8d6c-ff6df95edcd6" InformativeScreenshot="02796bab56ee3a169bf28d93cff7a9d1" Selector="&lt;wnd app='saplogon.exe' cls='SAP_FRONTEND_SESSION' title='SAP' /&gt;&lt;sap id='usr/txtRSYST-LANGU' /&gt;">
-            <ui:Target.TimeoutMS>
-              <InArgument x:TypeArguments="x:Int32" />
-            </ui:Target.TimeoutMS>
-            <ui:Target.WaitForReady>
-              <InArgument x:TypeArguments="ui:WaitForReady" />
-            </ui:Target.WaitForReady>
-          </ui:Target>
-        </ui:TypeInto.Target>
-      </ui:TypeInto>
-      <ui:Click AlterIfDisabled="{x:Null}" DelayBefore="{x:Null}" DelayMS="{x:Null}" SendWindowMessages="{x:Null}" SimulateClick="{x:Null}" ClickType="CLICK_SINGLE" DisplayName="Click login" sap:VirtualizedContainerService.HintSize="338,107" sap2010:WorkflowViewState.IdRef="Click_1" KeyModifiers="None" MouseButton="BTN_LEFT">
-        <ui:Click.CursorPosition>
-          <ui:CursorPosition Position="Center">
-            <ui:CursorPosition.OffsetX>
-              <InArgument x:TypeArguments="x:Int32" />
-            </ui:CursorPosition.OffsetX>
-            <ui:CursorPosition.OffsetY>
-              <InArgument x:TypeArguments="x:Int32" />
-            </ui:CursorPosition.OffsetY>
-          </ui:CursorPosition>
-        </ui:Click.CursorPosition>
-        <ui:Click.Target>
-          <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="ceb36fa8-3a36-4e9d-b3ab-3f7cd77d6a6b" InformativeScreenshot="913188fc1c34dc0fb9a01e5a93234b00" Selector="&lt;wnd app='saplogon.exe' cls='SAP_FRONTEND_SESSION' title='SAP' /&gt;&lt;sap id='tbar[0]/btn[0]' /&gt;">
-            <ui:Target.TimeoutMS>
-              <InArgument x:TypeArguments="x:Int32" />
-            </ui:Target.TimeoutMS>
-            <ui:Target.WaitForReady>
-              <InArgument x:TypeArguments="ui:WaitForReady" />
-            </ui:Target.WaitForReady>
-          </ui:Target>
-        </ui:Click.Target>
-      </ui:Click>
-      <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="338,52" sap2010:WorkflowViewState.IdRef="CommentOut_1">
-        <ui:CommentOut.Body>
-          <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="400,476" sap2010:WorkflowViewState.IdRef="Sequence_9">
+    <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="1112,52" sap2010:WorkflowViewState.IdRef="CommentOut_2">
+      <ui:CommentOut.Body>
+        <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="1078,1858" sap2010:WorkflowViewState.IdRef="Sequence_14">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <Sequence DisplayName="SAP GUI startup" sap:VirtualizedContainerService.HintSize="1016,1787" sap2010:WorkflowViewState.IdRef="Sequence_13">
+            <Sequence.Variables>
+              <Variable x:TypeArguments="ui:UiElement" Name="loginExist" />
+            </Sequence.Variables>
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                <x:Boolean x:Key="IsPinned">False</x:Boolean>
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
-            <ucas:Login Password="{x:Null}" Window="{x:Null}" Client="400" DisplayName="SAP Login" sap:VirtualizedContainerService.HintSize="338,365" sap2010:WorkflowViewState.IdRef="Login_1" IsSecure="True" Language="IT" MultiLogonOptionToChoose="Single" SecurePassword="[sapSecurePwd]" Timeout="5000" Username="[sapUser]">
-              <ucas:Login.Target>
-                <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="6da3345e-2e5f-451a-8ff2-21ef09b5a726" InformativeScreenshot="2b0b4a528de39407735ecf7b330e5451" Selector="&lt;wnd app='saplogon.exe' cls='#32770' title='SAP Logon 770' /&gt;">
+            <ui:GetRobotCredential TimeoutMS="{x:Null}" AssetName="abs.crml.sap.credentials" DisplayName="Get SAP Credential" sap:VirtualizedContainerService.HintSize="954,80" sap2010:WorkflowViewState.IdRef="GetRobotCredential_1" Password="[sapSecurePwd]" Username="[sapUser]" />
+            <ui:StartProcess Arguments="{x:Null}" WorkingDirectory="{x:Null}" DisplayName="Start SAP GUI" FileName="[in_Config(&quot;abs.crml.sapgui.path&quot;).ToString]" sap:VirtualizedContainerService.HintSize="954,88" sap2010:WorkflowViewState.IdRef="StartProcess_1" />
+            <ui:ClickText DelayBefore="{x:Null}" DelayMS="{x:Null}" FormattedText="{x:Null}" SendWindowMessages="{x:Null}" ClickType="CLICK_DOUBLE" ContinueOnError="True" DisplayName="Select SAP System" sap:VirtualizedContainerService.HintSize="954,135" sap2010:WorkflowViewState.IdRef="ClickText_1" KeyModifiers="None" MouseButton="BTN_LEFT" Occurrence="1" Text="[in_Config(&quot;abs.crml.sap.system&quot;).ToString]">
+              <ui:ClickText.CursorPosition>
+                <ui:CursorPosition Position="Center">
+                  <ui:CursorPosition.OffsetX>
+                    <InArgument x:TypeArguments="x:Int32" />
+                  </ui:CursorPosition.OffsetX>
+                  <ui:CursorPosition.OffsetY>
+                    <InArgument x:TypeArguments="x:Int32" />
+                  </ui:CursorPosition.OffsetY>
+                </ui:CursorPosition>
+              </ui:ClickText.CursorPosition>
+              <ui:ClickText.Target>
+                <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="26fd70b0-0cbb-44d1-9bff-2d1761bcbf31" InformativeScreenshot="39b8582851c0f318e6354953950288b4" Selector="&lt;wnd app='saplogon.exe' cls='#32770' title='SAP Logon 770' /&gt;&lt;wnd ctrlid='5002' title='myContainer' /&gt;&lt;wnd ctrlid='1008' /&gt;&lt;ctrl role='list' /&gt;">
                   <ui:Target.TimeoutMS>
                     <InArgument x:TypeArguments="x:Int32" />
                   </ui:Target.TimeoutMS>
@@ -311,44 +275,144 @@
                     <InArgument x:TypeArguments="ui:WaitForReady" />
                   </ui:Target.WaitForReady>
                 </ui:Target>
-              </ucas:Login.Target>
-            </ucas:Login>
+              </ui:ClickText.Target>
+            </ui:ClickText>
+            <uix:NCheckState DisplayName="Check App State 'TextField Nome utente'" sap:VirtualizedContainerService.HintSize="954,489" sap2010:WorkflowViewState.IdRef="NCheckState_1" Timeout="5" Version="V3">
+              <uix:NCheckState.IfExists>
+                <Sequence DisplayName="Target appears" sap:VirtualizedContainerService.HintSize="450,207" sap2010:WorkflowViewState.IdRef="Sequence_10">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="388,92" sap2010:WorkflowViewState.IdRef="LogMessage_8" Level="Info" Message="[&quot;login exist&quot;]" />
+                </Sequence>
+              </uix:NCheckState.IfExists>
+              <uix:NCheckState.IfNotExists>
+                <Sequence DisplayName="Target does not appear" sap:VirtualizedContainerService.HintSize="450,272" sap2010:WorkflowViewState.IdRef="Sequence_11">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="388,92" sap2010:WorkflowViewState.IdRef="LogMessage_9" Level="Info" Message="[&quot;login not exist&quot;]" />
+                  <Throw Exception="[new Exception(&quot;pagina login non caricata&quot;)]" sap:VirtualizedContainerService.HintSize="388,25" sap2010:WorkflowViewState.IdRef="Throw_1" />
+                </Sequence>
+              </uix:NCheckState.IfNotExists>
+              <uix:NCheckState.Target>
+                <uix:TargetAnchorable DesignTimeRectangle="165, 203, 90, 20" DesignTimeScaleFactor="1" ElementType="InputBox" FriendlyName="'TextField Nome utente'" FullSelectorArgument="&lt;sap id='usr/txtRSYST-BNAME' /&gt;" FuzzySelectorArgument="&lt;sap id='usr/txtRSYST-BNAME' /&gt;" Guid="5c46eae0-753f-4bdd-9ed9-c28c087e3401" InformativeScreenshot="36cb4448743f2656bea3cdeb97746911.png" ScopeSelectorArgument="&lt;wnd app='saplogon.exe' cls='SAP_FRONTEND_SESSION' title='SAP' /&gt;" SearchSteps="Selector" Version="V2" Visibility="Interactive" />
+              </uix:NCheckState.Target>
+            </uix:NCheckState>
+            <ui:TypeInto AlterIfDisabled="{x:Null}" ClickBeforeTyping="{x:Null}" DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" EmptyField="{x:Null}" SendWindowMessages="{x:Null}" SimulateType="{x:Null}" Activate="True" DisplayName="Type username" sap:VirtualizedContainerService.HintSize="954,135" sap2010:WorkflowViewState.IdRef="TypeInto_2" Text="[sapUser]">
+              <ui:TypeInto.Target>
+                <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="6ad18cc2-ddaf-41d4-a366-a6611a5e7706" InformativeScreenshot="c2ddc6350f6431a04d522c64b87cca7b" Selector="&lt;wnd app='saplogon.exe' cls='SAP_FRONTEND_SESSION' title='SAP' /&gt;&lt;sap id='usr/txtRSYST-BNAME' /&gt;">
+                  <ui:Target.TimeoutMS>
+                    <InArgument x:TypeArguments="x:Int32" />
+                  </ui:Target.TimeoutMS>
+                  <ui:Target.WaitForReady>
+                    <InArgument x:TypeArguments="ui:WaitForReady" />
+                  </ui:Target.WaitForReady>
+                </ui:Target>
+              </ui:TypeInto.Target>
+            </ui:TypeInto>
+            <ui:TypeInto AlterIfDisabled="{x:Null}" ClickBeforeTyping="{x:Null}" DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" EmptyField="{x:Null}" SendWindowMessages="{x:Null}" SimulateType="{x:Null}" Activate="True" DisplayName="Type pwd" sap:VirtualizedContainerService.HintSize="954,135" sap2010:WorkflowViewState.IdRef="TypeInto_3" Text="[new System.Net.NetworkCredential(string.Empty, sapSecurePwd).Password]">
+              <ui:TypeInto.Target>
+                <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="fb253ed0-3814-423d-b891-457fef45ae40" InformativeScreenshot="cd913322753068c139ab672d84bf200a" Selector="&lt;wnd app='saplogon.exe' cls='SAP_FRONTEND_SESSION' title='SAP' /&gt;&lt;sap id='usr/pwdRSYST-BCODE' /&gt;">
+                  <ui:Target.TimeoutMS>
+                    <InArgument x:TypeArguments="x:Int32" />
+                  </ui:Target.TimeoutMS>
+                  <ui:Target.WaitForReady>
+                    <InArgument x:TypeArguments="ui:WaitForReady" />
+                  </ui:Target.WaitForReady>
+                </ui:Target>
+              </ui:TypeInto.Target>
+            </ui:TypeInto>
+            <ui:TypeInto AlterIfDisabled="{x:Null}" ClickBeforeTyping="{x:Null}" DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" EmptyField="{x:Null}" SendWindowMessages="{x:Null}" SimulateType="{x:Null}" Activate="True" DisplayName="Type language" sap:VirtualizedContainerService.HintSize="954,135" sap2010:WorkflowViewState.IdRef="TypeInto_4" Text="IT">
+              <ui:TypeInto.Target>
+                <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="c29cc00b-4ff0-4c7d-8d6c-ff6df95edcd6" InformativeScreenshot="02796bab56ee3a169bf28d93cff7a9d1" Selector="&lt;wnd app='saplogon.exe' cls='SAP_FRONTEND_SESSION' title='SAP' /&gt;&lt;sap id='usr/txtRSYST-LANGU' /&gt;">
+                  <ui:Target.TimeoutMS>
+                    <InArgument x:TypeArguments="x:Int32" />
+                  </ui:Target.TimeoutMS>
+                  <ui:Target.WaitForReady>
+                    <InArgument x:TypeArguments="ui:WaitForReady" />
+                  </ui:Target.WaitForReady>
+                </ui:Target>
+              </ui:TypeInto.Target>
+            </ui:TypeInto>
+            <ui:Click AlterIfDisabled="{x:Null}" DelayBefore="{x:Null}" DelayMS="{x:Null}" SendWindowMessages="{x:Null}" SimulateClick="{x:Null}" ClickType="CLICK_SINGLE" DisplayName="Click login" sap:VirtualizedContainerService.HintSize="954,107" sap2010:WorkflowViewState.IdRef="Click_1" KeyModifiers="None" MouseButton="BTN_LEFT">
+              <ui:Click.CursorPosition>
+                <ui:CursorPosition Position="Center">
+                  <ui:CursorPosition.OffsetX>
+                    <InArgument x:TypeArguments="x:Int32" />
+                  </ui:CursorPosition.OffsetX>
+                  <ui:CursorPosition.OffsetY>
+                    <InArgument x:TypeArguments="x:Int32" />
+                  </ui:CursorPosition.OffsetY>
+                </ui:CursorPosition>
+              </ui:Click.CursorPosition>
+              <ui:Click.Target>
+                <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="ceb36fa8-3a36-4e9d-b3ab-3f7cd77d6a6b" InformativeScreenshot="913188fc1c34dc0fb9a01e5a93234b00" Selector="&lt;wnd app='saplogon.exe' cls='SAP_FRONTEND_SESSION' title='SAP' /&gt;&lt;sap id='tbar[0]/btn[0]' /&gt;">
+                  <ui:Target.TimeoutMS>
+                    <InArgument x:TypeArguments="x:Int32" />
+                  </ui:Target.TimeoutMS>
+                  <ui:Target.WaitForReady>
+                    <InArgument x:TypeArguments="ui:WaitForReady" />
+                  </ui:Target.WaitForReady>
+                </ui:Target>
+              </ui:Click.Target>
+            </ui:Click>
+            <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="954,52" sap2010:WorkflowViewState.IdRef="CommentOut_1">
+              <ui:CommentOut.Body>
+                <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="450,476" sap2010:WorkflowViewState.IdRef="Sequence_9">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <ucas:Login Password="{x:Null}" Window="{x:Null}" Client="400" DisplayName="SAP Login" sap:VirtualizedContainerService.HintSize="388,365" sap2010:WorkflowViewState.IdRef="Login_1" IsSecure="True" Language="IT" MultiLogonOptionToChoose="Single" SecurePassword="[sapSecurePwd]" Timeout="5000" Username="[sapUser]">
+                    <ucas:Login.Target>
+                      <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="6da3345e-2e5f-451a-8ff2-21ef09b5a726" InformativeScreenshot="2b0b4a528de39407735ecf7b330e5451" Selector="&lt;wnd app='saplogon.exe' cls='#32770' title='SAP Logon 770' /&gt;">
+                        <ui:Target.TimeoutMS>
+                          <InArgument x:TypeArguments="x:Int32" />
+                        </ui:Target.TimeoutMS>
+                        <ui:Target.WaitForReady>
+                          <InArgument x:TypeArguments="ui:WaitForReady" />
+                        </ui:Target.WaitForReady>
+                      </ui:Target>
+                    </ucas:Login.Target>
+                  </ucas:Login>
+                </Sequence>
+              </ui:CommentOut.Body>
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+            </ui:CommentOut>
           </Sequence>
-        </ui:CommentOut.Body>
-        <sap:WorkflowViewStateService.ViewState>
-          <scg:Dictionary x:TypeArguments="x:String, x:Object">
-            <x:Boolean x:Key="IsExpanded">False</x:Boolean>
-            <x:Boolean x:Key="IsPinned">False</x:Boolean>
-          </scg:Dictionary>
-        </sap:WorkflowViewStateService.ViewState>
-      </ui:CommentOut>
-    </Sequence>
-    <Sequence DisplayName="SAP Process" sap:VirtualizedContainerService.HintSize="462,1251" sap2010:WorkflowViewState.IdRef="Sequence_4">
+        </Sequence>
+      </ui:CommentOut.Body>
       <sap:WorkflowViewStateService.ViewState>
         <scg:Dictionary x:TypeArguments="x:String, x:Object">
           <x:Boolean x:Key="IsExpanded">False</x:Boolean>
           <x:Boolean x:Key="IsPinned">False</x:Boolean>
         </scg:Dictionary>
       </sap:WorkflowViewStateService.ViewState>
-      <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="400,92" sap2010:WorkflowViewState.IdRef="LogMessage_5" Level="Info" Message="[&quot;Starting transaction &quot;+in_Config(&quot;abs.crml.sap.transaction&quot;).ToString]" />
-      <ucas:CallTransaction DisplayName="Call Transaction" sap:VirtualizedContainerService.HintSize="400,160" sap2010:WorkflowViewState.IdRef="CallTransaction_1" Transaction="[in_Config(&quot;abs.crml.sap.transaction&quot;).ToString]">
-        <ucas:CallTransaction.Target>
-          <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="6c539fc1-594d-47cb-85e2-2deeca7df452" InformativeScreenshot="cb5661fc3e1996686ba40d1383fc70ca" Selector="&lt;wnd app='saplogon.exe' cls='SAP_FRONTEND_SESSION' title='SAP Easy Access' /&gt;">
-            <ui:Target.TimeoutMS>
-              <InArgument x:TypeArguments="x:Int32" />
-            </ui:Target.TimeoutMS>
-            <ui:Target.WaitForReady>
-              <InArgument x:TypeArguments="ui:WaitForReady" />
-            </ui:Target.WaitForReady>
-          </ui:Target>
-        </ucas:CallTransaction.Target>
-      </ucas:CallTransaction>
-      <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Invoke Workflow File" sap:VirtualizedContainerService.HintSize="400,113" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_2" UnSafe="False" WorkflowFileName="SAPSelectVariant.xaml">
+    </ui:CommentOut>
+    <Sequence DisplayName="SAP Process" sap:VirtualizedContainerService.HintSize="1112,2258" sap2010:WorkflowViewState.IdRef="Sequence_4">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+      <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Invoke Workflow File" sap:VirtualizedContainerService.HintSize="1050,113" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_2" UnSafe="False" WorkflowFileName="SAPSelectVariant.xaml">
         <ui:InvokeWorkflowFile.Arguments>
           <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="in_Config">[in_Config]</InArgument>
         </ui:InvokeWorkflowFile.Arguments>
       </ui:InvokeWorkflowFile>
-      <ui:TypeInto AlterIfDisabled="{x:Null}" DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" SendWindowMessages="{x:Null}" SimulateType="{x:Null}" Activate="True" ClickBeforeTyping="True" DisplayName="Type temp XML file name" EmptyField="True" sap:VirtualizedContainerService.HintSize="400,135" sap2010:WorkflowViewState.IdRef="TypeInto_1" Text="[tempFileName]">
+      <ui:TypeInto AlterIfDisabled="{x:Null}" DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" SendWindowMessages="{x:Null}" SimulateType="{x:Null}" Activate="True" ClickBeforeTyping="True" DisplayName="Type temp XML file name" EmptyField="True" sap:VirtualizedContainerService.HintSize="1050,135" sap2010:WorkflowViewState.IdRef="TypeInto_5" Text="[tempFileName]">
         <ui:TypeInto.Target>
           <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="d432113c-3217-483c-b89b-7dd4b25af2fc" InformativeScreenshot="483188ab36af8080af273b1bfc6c2442" Selector="&lt;wnd app='saplogon.exe' cls='SAP_FRONTEND_SESSION' title='Inserimento giustificativi da pec' /&gt;&lt;sap id='usr/ctxtFI_BASE' /&gt;">
             <ui:Target.TimeoutMS>
@@ -360,7 +424,7 @@
           </ui:Target>
         </ui:TypeInto.Target>
       </ui:TypeInto>
-      <ui:SendHotkey ClickBeforeTyping="{x:Null}" DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" EmptyField="{x:Null}" SendWindowMessages="{x:Null}" Activate="True" DisplayName="Execute transaction" sap:VirtualizedContainerService.HintSize="400,153" sap2010:WorkflowViewState.IdRef="SendHotkey_1" Key="f8" KeyModifiers="None" SpecialKey="True">
+      <ui:SendHotkey ClickBeforeTyping="{x:Null}" DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" EmptyField="{x:Null}" SendWindowMessages="{x:Null}" Activate="True" DisplayName="Execute transaction" sap:VirtualizedContainerService.HintSize="1050,153" sap2010:WorkflowViewState.IdRef="SendHotkey_1" Key="f8" KeyModifiers="None" SpecialKey="True">
         <ui:SendHotkey.Target>
           <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="f3c6cb81-154e-4066-8aca-38d7366e2903" InformativeScreenshot="e2e6f3c3420bd209535510172b1f9386" Selector="&lt;wnd app='saplogon.exe' cls='SAP_FRONTEND_SESSION' title='Inserimento giustificativi da pec' /&gt;&lt;sap id='tbar[1]' /&gt;">
             <ui:Target.TimeoutMS>
@@ -372,28 +436,110 @@
           </ui:Target>
         </ui:SendHotkey.Target>
       </ui:SendHotkey>
-      <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Invoke process certificate" sap:VirtualizedContainerService.HintSize="400,113" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_4" UnSafe="False" WorkflowFileName="ProcessCert.xaml">
-        <ui:InvokeWorkflowFile.Arguments>
-          <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="in_Config">[in_Config]</InArgument>
-          <InOutArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="io_certData">[certData]</InOutArgument>
-        </ui:InvokeWorkflowFile.Arguments>
-      </ui:InvokeWorkflowFile>
-      <Sequence sap2010:Annotation.AnnotationText="TODO" DisplayName="Remove temp file" sap:VirtualizedContainerService.HintSize="400,134" sap2010:WorkflowViewState.IdRef="Sequence_10">
+      <TryCatch DisplayName="Try Catch" sap:VirtualizedContainerService.HintSize="1050,341" sap2010:WorkflowViewState.IdRef="TryCatch_1">
         <sap:WorkflowViewStateService.ViewState>
           <scg:Dictionary x:TypeArguments="x:String, x:Object">
             <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-            <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+            <x:Boolean x:Key="IsPinned">False</x:Boolean>
           </scg:Dictionary>
         </sap:WorkflowViewStateService.ViewState>
-      </Sequence>
+        <TryCatch.Try>
+          <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Invoke process certificate" sap:VirtualizedContainerService.HintSize="334,113" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_4" UnSafe="False" WorkflowFileName="ProcessCert.xaml">
+            <ui:InvokeWorkflowFile.Arguments>
+              <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="in_Config">[in_Config]</InArgument>
+              <InOutArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="io_certData">[certData]</InOutArgument>
+              <InArgument x:TypeArguments="sd:DataTable" x:Key="in_UseCasesI">[in_UseCasesI]</InArgument>
+              <InArgument x:TypeArguments="sd:DataTable" x:Key="in_UseCasesC">[in_UseCasesC]</InArgument>
+              <OutArgument x:TypeArguments="x:String" x:Key="out_FilePath">[FilePath]</OutArgument>
+              <InArgument x:TypeArguments="x:String" x:Key="in_ExcelPath">[in_ExcelPath]</InArgument>
+            </ui:InvokeWorkflowFile.Arguments>
+          </ui:InvokeWorkflowFile>
+        </TryCatch.Try>
+        <TryCatch.Catches>
+          <Catch x:TypeArguments="s:ArgumentException" sap:VirtualizedContainerService.HintSize="404,21" sap2010:WorkflowViewState.IdRef="Catch`1_1">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+            <ActivityAction x:TypeArguments="s:ArgumentException">
+              <ActivityAction.Argument>
+                <DelegateInArgument x:TypeArguments="s:ArgumentException" Name="exception" />
+              </ActivityAction.Argument>
+            </ActivityAction>
+          </Catch>
+        </TryCatch.Catches>
+      </TryCatch>
+      <uix:NApplicationCard AttachMode="ByInstance" DisplayName="close sap, back to variant page" sap:VirtualizedContainerService.HintSize="1050,1245" sap2010:WorkflowViewState.IdRef="NApplicationCard_1" ScopeGuid="cb9c79c4-2049-4505-a49b-fd282b06971f" Version="V2">
+        <uix:NApplicationCard.Body>
+          <ActivityAction x:TypeArguments="x:Object">
+            <ActivityAction.Argument>
+              <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+            </ActivityAction.Argument>
+            <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="1016,955" sap2010:WorkflowViewState.IdRef="Sequence_15">
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+              <uix:NKeyboardShortcuts ActivateBefore="True" ClickBeforeMode="None" DisplayName="Keyboard Shortcuts" sap:VirtualizedContainerService.HintSize="954,179" sap2010:WorkflowViewState.IdRef="NKeyboardShortcuts_1" ScopeIdentifier="cb9c79c4-2049-4505-a49b-fd282b06971f" Shortcuts="[d(hk)][k(f3)][u(hk)]" Version="V3" />
+              <uix:NCheckState DisplayName="Check App State 'Nessun certificato'" sap:VirtualizedContainerService.HintSize="954,621" sap2010:WorkflowViewState.IdRef="NCheckState_2" ScopeIdentifier="cb9c79c4-2049-4505-a49b-fd282b06971f" Timeout="3" Version="V3">
+                <uix:NCheckState.IfExists>
+                  <Sequence DisplayName="Target appears" sap:VirtualizedContainerService.HintSize="450,404" sap2010:WorkflowViewState.IdRef="Sequence_16">
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="388,92" sap2010:WorkflowViewState.IdRef="LogMessage_10" Level="Info" Message="[&quot;Nessun certificato da inserire&quot;]" />
+                    <uix:NClick ClickType="Single" DisplayName="Click 'Button Continuare'" sap:VirtualizedContainerService.HintSize="388,157" sap2010:WorkflowViewState.IdRef="NClick_1" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="cb9c79c4-2049-4505-a49b-fd282b06971f" Version="V3">
+                      <uix:NClick.Target>
+                        <uix:TargetAnchorable DesignTimeRectangle="383, 113, 20, 20" DesignTimeScaleFactor="1" ElementType="Button" FriendlyName="'Button Continuare'" FullSelectorArgument="&lt;sap tooltip='Continuare   (Invio)' type='GuiButton' /&gt;" FuzzySelectorArgument="&lt;sap tooltip='Continuare   (Invio)' type='GuiButton' /&gt;" Guid="33490719-6a25-4e15-b4f6-fcbd738b7dfb" InformativeScreenshot="50416aad79ed616fdbbe7e7109120ed7.png" ScopeSelectorArgument="&lt;wnd app='saplogon.exe' cls='#32770' title='Informazione' idx='*' /&gt;" SearchSteps="Selector" Version="V2" Visibility="Interactive" />
+                      </uix:NClick.Target>
+                    </uix:NClick>
+                  </Sequence>
+                </uix:NCheckState.IfExists>
+                <uix:NCheckState.IfNotExists>
+                  <Sequence DisplayName="Target does not appear" sap:VirtualizedContainerService.HintSize="450,105" sap2010:WorkflowViewState.IdRef="Sequence_17">
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                  </Sequence>
+                </uix:NCheckState.IfNotExists>
+                <uix:NCheckState.Target>
+                  <uix:TargetAnchorable DesignTimeRectangle="0, 0, 432, 140" DesignTimeScaleFactor="1" FriendlyName="'Informazione'" Guid="ceb4f22d-7dda-4df6-beb1-ecdfac769b95" ImageBase64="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" InformativeScreenshot="f16a54bef6f44a82b4ad8ab8048add81.png" ScopeSelectorArgument="&lt;wnd app='saplogon.exe' cls='#32770' title='Informazione' idx='*' /&gt;" SearchSteps="Selector" Version="V2" Visibility="Visible">
+                    <uix:TargetAnchorable.Anchors>
+                      <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                        <uix:Target DesignTimeRectangle="38, 32, 356, 20" ElementType="Text" FriendlyName="'Nessun certificato'" FullSelectorArgument="&lt;sap text='Nessun certificato da inserire' type='GuiTextField' /&gt;" FuzzySelectorArgument="&lt;sap text='Nessun certificato da inserire' type='GuiTextField' check:text='Nessun certificato da inserire' /&gt;" ImageBase64="iVBORw0KGgoAAAANSUhEUgAAAWgAAAAYCAYAAADXsGegAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAOCSURBVHhe7ZkxcuMwDEV1KE/Gp/F4fBUXnslF3LjwNVylyC22S5NWS0AEBUIALXt3NtzkF29GBEEApIwfSRl+fXyOAAAA+gMCDQAAnQKBBgCAToFAAwBAp0CgAQCgUyDQAADQKRBoAADoFAj0Kq7jbhjGgdhfnfkv4O113Ly8jjdvDgDwLfAFmpo/idHm9G5sh/Gs/b4N7+PxZTse35RNCeB5r87iaWF0cvwJz9TxdO0P8C9yAPBDaAj0NjWaEmS2/SCBXjX3CB0INADgv6Ih0EmML4f6ybESaBKc9MrPr/618NAT52SfnzwXNiswepyvj2XNPWHTtSRK3KDGKj79IRKfDK1f1ECkGBdd9zLv+bRV/rJ/40dIDMpT7Hf2WfnOMW5uzmA9rVns7f79W3eW6ffh5pDfTRADAODSFmhuqNxcxTb5VK/9SciL4Ojrj+t4JB/PJo3MtoQec65h3F3yXLV+CQuK8204rNHG530awSj1mDlVZ5S3wHlkrZMjC9a6fRpfVUflV+V05mgN+wR5vXuVrlefZZSjFQMA4HJHoNN1aiRuKm3jf5rNYj2Nsyh4jefZpJG9cWtuga0lsqsaF/GeEegor0avbeUQm6qx2DLkq/Mt1gpOHkHW2LV67ArnA2cZ5WjFKDYAgOa+QHPDp2tt4+shv6oK0mzkP9unJyjHZhtYj1tzFq5FN762zzknAlFpiqeZE3uUN1F/ctDnYnIsxHA6J/3UGfqaPfg5Dbr2MFZwr0psIeeIYnn2KIb4AAAqVgh0IonDZp8oNvs05MOioZtU22wO3dBec5s4BRun0KhxEe8vCjQJabHrtUGOKkbjqdLWrMdhToOuPYqlmO/fA2cZ5Vj5mwEAzKwTaG76QYmA+Z7I42nudjrM4kDCsb+6tinHLCT8PVcaOmp6GVfk2u59g+Zxrt+JR77Vk2vxMYJX2Zd5WdTERr5mj/XT8RSj2Ohswn3W4q3/+LVyVkjtZQ/Gnq7de5WuV59llCMRxgAAuKwU6ET1lEaIaGdEINhP7NnfsyVYWLJ9d1INHTW9jBcEtUR2Lx7vOfvRXPGhGJ5A09iLT0IqcQ7jzq4tczmGttkzt6hz5DeaUkcjp0Zqr/ag7HQd3KvVZxnlYKL7BADw8AUaAADAlwOBBgCAToFAAwBAp0CgAQCgUyDQAADQKRBoAADoFAg0AAB0yef4G6mSfQPXo+6oAAAAAElFTkSuQmCC" SearchSteps="Selector" />
+                      </scg:List>
+                    </uix:TargetAnchorable.Anchors>
+                  </uix:TargetAnchorable>
+                </uix:NCheckState.Target>
+              </uix:NCheckState>
+            </Sequence>
+          </ActivityAction>
+        </uix:NApplicationCard.Body>
+        <uix:NApplicationCard.TargetApp>
+          <uix:TargetApp Area="-9, -9, 2418, 1318" FilePath="C:\Program Files (x86)\SAP\FrontEnd\SapGui\saplogon.exe" IconBase64="iVBORw0KGgoAAAANSUhEUgAAACgAAAAoCAYAAACM/rhtAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAAEnQAABJ0Ad5mH3gAAAKGSURBVFhH7ZXfa1JRHMCP3hVB1FAKaqS7NI1gex1U/rhXljPoh1BtowbRqpcRRG1LvdfqPRfVqxRNW2NOh8OtoL0YVKN/wP0BgwW1mo4p6tVx6nvxFOgcbXov+XA/8HkS7vl4zvneixQUFBQUFKRDTe1SU7v3UGBTg0iRNISovc2ovdfdZfNGONDbAHIsH2ZIHkL7O0yo837QBz8IIP7PChAXPWrrp0leQwWKcSHdSecxklaiQQKLrDcc05suGlRUk4qkldjXfgp1jgR8Nj4sgFhaq8ZUusFwoXib/bqeJJXoOm03goZzA3cM/U9iL66OvhNALKV9j99i+8PpUmz1OPFY542OW+VxIqlM/kMynYuvrufii0s/lz4lljc+JpaxlD6d/oId3inMclUD8xA3STNXdCSpnFRG+JVM57EcroJzC4vY+SCILSPj1QLzcOfGdSecbQiVX7m/yBkY+5zA3cN+bL43hhluqvKICywfierNl1pVamqLOkDywPU8XlnL4tmFBD7rfonNQ2PVdq5o9YTmDfaBFpKxNVIHrqQgDnbu8qPX2CTunCdUGSfeuZjRcePfcSIQmIMHZ2FIcvDPi9+SGVyP4rH+iWO5TXFZho8EaGvv9uJEvq/lur/+SNtn38fP3PUFooPPZwqDz2ZwrZ7ng9g0FCA7V3a04s69goGgkUpNVt8GGq0WaTRa1HyYVnX0eketrgnB6nqDa9Y9gVkeXinlA1GEAYm0WnpaYCDIyjtExk9dgfFMzhkcNw+SpWpDpsAs7GSo7jgRGQIzEOenLT2HyBL1IXFgFgbEDwNxpOY7twl40PELtxl4+DDoqkf4QlyjrX0HdjStCgoKCgoKMoDQb0L04V6A4GiHAAAAAElFTkSuQmCC" InformativeScreenshot="a1f382beaecbfabe15a0abf955cf871b.png" Selector="&lt;wnd app='saplogon.exe' cls='SAP_FRONTEND_SESSION' title='Inserimento giustificativi da pec' /&gt;" />
+        </uix:NApplicationCard.TargetApp>
+        <sap:WorkflowViewStateService.ViewState>
+          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            <x:Boolean x:Key="IsPinned">False</x:Boolean>
+          </scg:Dictionary>
+        </sap:WorkflowViewStateService.ViewState>
+      </uix:NApplicationCard>
     </Sequence>
-    <Sequence sap2010:Annotation.AnnotationText="TODO" DisplayName="SAP GUI close" sap:VirtualizedContainerService.HintSize="903,134" sap2010:WorkflowViewState.IdRef="Sequence_6">
-      <sap:WorkflowViewStateService.ViewState>
-        <scg:Dictionary x:TypeArguments="x:String, x:Object">
-          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-          <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
-        </scg:Dictionary>
-      </sap:WorkflowViewStateService.ViewState>
-    </Sequence>
+    <Assign sap:VirtualizedContainerService.HintSize="1112,82" sap2010:WorkflowViewState.IdRef="Assign_8">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:Boolean">[out_AddQueueItem]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:Boolean">True</InArgument>
+      </Assign.Value>
+    </Assign>
   </Sequence>
 </Activity>
